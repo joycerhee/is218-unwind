@@ -388,7 +388,6 @@ The task, with no coaching:
   2. **Font:** the CSS asked for Inter, but most Macs don't have it installed, so the browser fell back to a default font. Inter is now bundled with the app (`public/fonts/`, SIL Open Font License), so it looks the same on every computer and works offline. The play-only page embeds it too.
 - **Checked after the fix:** lint clean, `npm test` 51 passed, `npm run test:e2e` 18 passed (2 skipped on purpose). Screenshots of the history page with 5 check-ins and with none, on desktop and phone: no sideways scrolling, and the browser reports Inter as loaded.
 - **Retry:** Jiyeon did the task again on the new version and said it looks better now (Dec 10, 2026; my summary of what she told me). Her result is on [issue #3](https://github.com/joycerhee/is218-unwind/issues/3), and the issue is closed.
-- **Swap:** TODO: I try Jiyeon's app without coaching and leave my notes in her repo.
 
 ### Setup someone can follow
 
@@ -416,7 +415,7 @@ These ran again after Jiyeon's fix (history redesign and font) and all passed.
 ### Checked vs. still planned
 
 - **Checked:** everything in the tests table above, CI, Jiyeon's run-through, and her retry.
-- **Still planned:** my test of Jiyeon's app (above), Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own full run-through on my Mac.
+- **Still planned:** Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own full run-through on my Mac.
 
 ### Links
 
