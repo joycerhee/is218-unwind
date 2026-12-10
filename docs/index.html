@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unwind — Creative Research · Joyce Rhee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <p class="eyebrow">IS218-003 · Creative project research</p>
+    <h1>Unwind</h1>
+    <p class="lede">A tiny app with 3 calming mini games. You rate your stress before and after, and see what actually helps over time.</p>
+    <nav aria-label="Project links">
+      <a href="https://joycerhee.github.io/is218-career-research/">Career research site →</a>
+      <a href="https://github.com/joycerhee/is218-unwind">Code (GitHub)</a>
+      <a href="https://github.com/joycerhee/is218-unwind/blob/main/PROJECT_RECORD.md#plan">Project record</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="plan" aria-labelledby="plan-h">
+      <h2 id="plan-h">Review 1 — Research and plan</h2>
+      <p class="meta">Published Dec 10, 2026. Sources accessed Dec 10, 2026.</p>
+
+      <h3>Question</h3>
+      <p>Can a 2-minute mini game plus a quick "how stressed are you?" check before and after help a student see what actually calms them down?</p>
+
+      <h3>Audience</h3>
+      <p>College students between classes, shifts, or study blocks. A few minutes, usually on a phone. They want to reset, not get hooked.</p>
+
+      <h3>Sources (original, dated)</h3>
+      <ol class="sources">
+        <li>
+          <p><strong>Balban, M. Y., et al. "Brief structured respiration practices enhance mood and reduce physiological arousal."</strong> <em>Cell Reports Medicine</em>, Jan 10, 2023. doi:10.1016/j.xcrm.2022.100895.
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/">Open article</a></p>
+          <p><b>What I found:</b> A one-month remote trial compared three 5-minute daily breathing exercises (cyclic sighing, box breathing, cyclic hyperventilation) against mindfulness meditation. Exhale-focused cyclic sighing did best on mood and breathing rate.</p>
+          <p><b>So what:</b> Short breathing exercises are a fair thing to include. Box breathing was in the study, but it wasn't the winner, so I won't claim it's "the best."</p>
+        </li>
+        <li>
+          <p><strong>Russoniello, C., O'Brien, K., &amp; Parks, J. "The effectiveness of casual video games in improving mood and decreasing stress."</strong> <em>Journal of CyberTherapy &amp; Rehabilitation</em> 2(1), 53–66, 2009. University summary: East Carolina University News, Apr 28, 2008.
+          <a href="https://news.ecu.edu/2008/04/28/ecu-study-shows-casual-video-games-relieve-stress/">Open ECU summary</a></p>
+          <p><b>What I found:</b> Casual games were linked to better mood and lower stress, measured with EEG and heart rate. Results varied by game. The study was paid for by a game company (PopCap), and the researchers called it a first step.</p>
+          <p><b>So what:</b> Supports short casual games, but it's one funded study, so I treat it as a hint, not proof.</p>
+        </li>
+        <li>
+          <p><strong>Pine, R., Fleming, T., McCallum, S., &amp; Sutcliffe, K. "The Effects of Casual Videogames on Anxiety, Depression, Stress, and Low Mood: A Systematic Review."</strong> <em>Games for Health Journal</em> 9(4), 255–264, Aug 2020. doi:10.1089/g4h.2019.0132.
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32053021/">Open on PubMed</a></p>
+          <p><b>What I found:</b> A review of studies on 9 casual games. 4 studies looked at stress or low mood. The authors call casual games promising, but the evidence is early.</p>
+          <p><b>So what:</b> Backs up source 2 with a wider view, and with the same warning.</p>
+        </li>
+        <li>
+          <p><strong>Elo, A.-L., Leppänen, A., &amp; Jahkola, A. "Validity of a single-item measure of stress symptoms."</strong> <em>Scandinavian Journal of Work, Environment &amp; Health</em> 29(6), 444–451, 2003. doi:10.5271/sjweh.752.
+          <a href="https://www.sjweh.fi/article/752">Open article</a></p>
+          <p><b>What I found:</b> One stress question held up well against longer questionnaires for group-level analysis.</p>
+          <p><b>So what:</b> A single 1–5 stress rating is a reasonable measure for my app. I'll show it as a personal trend, not a diagnosis.</p>
+        </li>
+        <li>
+          <p><strong>OWASP Cheat Sheet Series. "Password Storage Cheat Sheet."</strong> Living document, no single publish date. Accessed Dec 10, 2026.
+          <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Open cheat sheet</a></p>
+          <p><b>What I found:</b> Argon2id is listed first. bcrypt is still acceptable with a work factor of 10 or more, and it has a 72-byte password limit.</p>
+          <p><b>So what:</b> I'll use bcrypt with cost 12 (well-supported in Node) and cap passwords at 72 characters so nothing gets silently cut off.</p>
+        </li>
+        <li>
+          <p><strong>W3C. "Understanding Success Criterion 2.5.8: Target Size (Minimum)," WCAG 2.2.</strong> WCAG 2.2 became a W3C Recommendation on Oct 5, 2023. Accessed Dec 10, 2026.
+          <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">Open W3C page</a></p>
+          <p><b>What I found:</b> Tap targets should be at least 24×24 CSS pixels, or spaced out enough. The stricter level asks for 44 px.</p>
+          <p><b>So what:</b> Bubbles and memory cards will be 44 px or bigger, which matters for a phone game.</p>
+        </li>
+      </ol>
+
+      <h3>What I'm assuming (not proven yet)</h3>
+      <ul>
+        <li>Students will actually answer a one-tap 1–5 question before and after. I'll check this with a classmate.</li>
+        <li>A drop in a self-rating is useful to see even if it's partly just taking a break.</li>
+        <li>Playing on a phone is the main use, so I design for small screens first.</li>
+      </ul>
+
+      <h3>The choice my research supports</h3>
+      <p>Build a guided "calm session": rate → play one short game (Memory Match, Bubble Pop, or Box Breathing) → rate again → save. Show the trend privately over time. Keep the claims small: it's a personal tracker, not medical advice.</p>
+
+      <h3>How I checked AI suggestions</h3>
+      <ul>
+        <li>AI (Claude) suggested the sources. Each one was looked up by web search to confirm it exists, plus the authors, journal, and date.</li>
+        <li>The Oct 2023 date for WCAG 2.2 first came from the AI's memory, without a source. I checked it against W3C's own announcement (<a href="https://www.w3.org/WAI/news/2023-10-05/wcag22rec">W3C news, Oct 5, 2023</a>) before keeping it.</li>
+        <li>I kept the funding warning on source 2 and the "box breathing didn't win" note on source 1, so the site doesn't claim more than the papers do.</li>
+        <li>Picking the idea, the guided flow, and the cut line was my call.</li>
+      </ul>
+
+      <h3>Two ideas compared</h3>
+      <p><b>Unwind</b> (chosen) vs. <b>Hangul Builder</b> (build Korean syllables from letter tiles). I chose Unwind because it gives me a real measure (stress before/after) and fits the UX research work I want to do. A timed Korean quiz is more stressful and mostly useful to learners. Full comparison and 5 user stories are in the <a href="https://github.com/joycerhee/is218-unwind/blob/main/PROJECT_RECORD.md#plan">project record</a>.</p>
+    </section>
+
+    <section id="spec" aria-labelledby="spec-h">
+      <h2 id="spec-h">Review 2 — SPEC</h2>
+      <p class="planned">Planned. Coming next.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Joyce Rhee · IS218-003 · <a href="https://joycerhee.github.io/is218-career-research/">Career research</a> · <a href="https://github.com/joycerhee/is218-unwind">GitHub</a></p>
+  </footer>
+</body>
+</html>
