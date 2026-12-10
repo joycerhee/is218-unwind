@@ -227,11 +227,111 @@ The SPEC is on the research site: https://joycerhee.github.io/is218-unwind/#spec
 
 ## First Working Slice
 
-*Not started.*
+*The creative project goes Plan → SPEC → Integrated Build. The first working slice is part of Integrated Build below.*
 
 ## Integrated Build
 
-*Review 3. Not started.*
+*Review 3.*
+
+### What works now (checked)
+
+- Sign up / sign in / sign out, with clear errors.
+- A check-in: rate stress → play **Memory Match, Bubble Pop, or Box Breathing** → rate again → save.
+- Results are stored on the server in SQLite, with each row tied to the signed-in user.
+- **Private history:**
+  - summary ("your stress dropped by 1.6 points on average")
+  - which game helps most
+  - before/after graph (by check-in or by day) plus a table with the same numbers
+  - empty state when there are no check-ins yet
+- **Account:** change display name, and change password (needs the current one; signs out other devices; history stays).
+- The cut line wasn't needed: all 3 games made it.
+
+**How to run it:** see the [README](README.md) (`npm install`, `npm start`, open http://localhost:3000).
+
+### The four checks Review 3 asks for: what happened
+
+All of these ran on Dec 10, 2026, as automated tests (`npm test`, `npm run test:e2e`). They all passed.
+
+| Check | What happened | Test |
+|---|---|---|
+| **Wrong password** | 401, "Username or password is wrong.", no login created. An unknown username gets the same message, so you can't tell which usernames exist. | `test/integration/auth.test.js`, `test/e2e/flow.spec.js` |
+| **Second user's access** | demo2 asking for demo1's check-in → 404. demo2's history is empty. Sending someone else's `user_id` in the request is ignored. | `test/integration/checkins.test.js`, e2e "second user" |
+| **Expired session** | After the time limit, `/api/me` → 401 and the pages send you to sign in. The test uses a 2-second limit; the real one is 2 hours of no activity. | `auth.test.js` "expired session" |
+| **Repeated save** | Same check-in sent twice → 1 row, and the second reply says `duplicate: true`. Double-clicking Save in the browser → 1 row in history. | `checkins.test.js`, e2e "pressing Save twice" |
+
+**Also checked:**
+- password change signs out device B but keeps device A and the history
+- data and login survive a restart (closing and reopening the database file)
+- stress 0/6/"abc" rejected with nothing saved
+- non-JSON posts rejected (blocks cross-site forms)
+- keyboard-only play
+- no sideways scrolling at iPhone size
+
+### Tests run
+
+| Command | Result (Dec 10, 2026) |
+|---|---|
+| `npm test` | **43 passed**, 0 failed (25 unit + 18 integration) |
+| `npm run test:e2e` | **12 passed**, 2 skipped on purpose (keyboard runs on desktop only, the phone-width check on phone only). Desktop Chrome + iPhone 13 size. |
+| `npm run lint` | Clean |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+
+- **Unit tests first:** the unit tests were written and committed before the code. You can see it in the commit "Write unit tests before the code (they fail on purpose)."
+- **Two tests that failed at first, and why:**
+  1. The expired-session test used a 0.3-second limit, which was shorter than the password hashing itself, so the session expired before the first request. I gave it a realistic 2 seconds.
+  2. A browser test matched both the "Display name" heading and its input box. I made it target the input box.
+
+  Neither was a bug in the app.
+
+**CI:** `.github/workflows/ci.yml` runs lint, `npm test`, and the browser tests on every push. *First CI run: pending until this is pushed.*
+
+### Design pattern result (Strategy vs. if/else)
+
+- **What I built:** `src/games/scorers.js` has one scorer per game. The save route calls `scorers[game](result)` and has **no game-specific code**. Adding Bubble Pop and Box Breathing meant adding one entry each to `scorers.js` (plus their browser code). The route and validation didn't change.
+- **With if/else:** the route would hold three blocks of checks (about 25 lines) and grow with every game.
+- **Testing:** each scorer is unit tested by itself without starting a server (`test/unit/scorers.test.js`).
+- **Keeping it:** for 3 games the pattern is worth it. For 1 game, if/else would have been fine.
+
+### AI experiment result (Box Breathing timing)
+
+- **Expectation:** AI-written animation keeps 4 seconds per side.
+- **What happened:** the timing is worked out from the real elapsed time (`performance.now()`), not by counting timer ticks, so it can't slowly drift. The phase logic is in its own file (`public/js/breath-phases.js`), and a unit test checks every side is exactly 4 seconds and one breath is 16. **Passed.**
+- **Fallback:** the text countdown ("Breathe in · 3") shows the whole time, so if the animation lags, the text is still right. The dot also stops animating if the phone has "reduce motion" on.
+- **Still planned:** timing one loop with my phone stopwatch.
+- **Next time:** I'd split the timing logic out first and test it before writing the animation, like I ended up doing.
+
+### How I'll present it
+
+I'll run it locally on my laptop (deployment isn't required) and show it live:
+1. sign in as a demo account
+2. check in and save
+3. sign out, sign back in, and show the result in history
+4. change my display name
+5. sign in as a second demo account and show its empty history
+
+The portfolio case study will link the code and these tests.
+
+### AI use (Review 3)
+
+- Claude wrote most of the code from my SPEC, and the tests from my planned checks.
+- **How the work was checked:**
+  - the unit tests were written first and seen failing
+  - every Review 3 check is an automated test that ran and passed
+  - Claude looked at screenshots of every page at desktop and phone size, and fixed tiny graph labels on phones
+- **Planned:** I'll click through the whole flow myself on my Mac before the demo.
+
+### Still planned (not checked yet)
+
+- Lighthouse accessibility score (goal 90+)
+- the phone stopwatch check on Box Breathing
+- my own run-through on my laptop
+- the first CI run on GitHub
+
+### Review 3 submission lines
+
+- **Changed:** Built Unwind: accounts, 3 calming games, saved check-ins, private history with a graph, and display name/password updates.
+- **Checked:** Wrong password, a second user's access, an expired session, and a repeated save all behave correctly (43 unit/integration + 12 browser tests passed).
+- **Next:** A classmate tries the full task uncoached (Review 4), then I fix what they hit.
 
 ## Improve and Hand Off
 

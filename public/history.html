@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unwind · My history</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="bar">
+    <a class="brand" href="/play.html">Unwind</a>
+    <span class="who" id="who"></span>
+    <nav class="main" aria-label="Main">
+      <a href="/play.html">Check in</a>
+      <a href="/history.html">History</a>
+      <a href="/account.html">Account</a>
+      <button type="button" class="secondary" id="signout">Sign out</button>
+    </nav>
+  </div></header>
+
+  <main id="main">
+    <h1>My history</h1>
+    <p class="muted small">Only you can see this page.</p>
+
+    <section class="card" id="empty" hidden>
+      <h2>No check-ins yet</h2>
+      <p>Play a game and your graph shows up here.</p>
+      <a class="btn" href="/play.html">Do my first check-in</a>
+    </section>
+
+    <div id="filled" hidden>
+      <p class="card" id="headline"></p>
+      <div class="stats">
+        <div class="stat">Check-ins<b id="s-count"></b></div>
+        <div class="stat">Avg. before<b id="s-before"></b></div>
+        <div class="stat">Avg. after<b id="s-after"></b></div>
+        <div class="stat">Helps most<b id="s-best"></b></div>
+      </div>
+
+      <section class="card chart" aria-labelledby="chart-h" style="margin-top:1rem">
+        <h2 id="chart-h">Stress over time</h2>
+        <div class="row toggle" role="group" aria-label="Group the graph">
+          <button type="button" id="by-checkin" aria-pressed="true">By check-in</button>
+          <button type="button" id="by-day" aria-pressed="false">By day</button>
+        </div>
+        <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
+        <div id="chart"></div>
+        <p class="small muted">The same numbers are in the table below.</p>
+      </section>
+
+      <section class="card" aria-labelledby="list-h">
+        <h2 id="list-h">All check-ins</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">When</th><th scope="col">Game</th><th scope="col">Score</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">Unwind is a class project, not medical advice.</footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

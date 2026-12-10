@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unwind · Sign in</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="bar"><span class="brand">Unwind</span></div></header>
+  <main id="main">
+    <h1>Unwind</h1>
+    <p class="muted">Rate your stress, play a 2-minute calming game, rate it again, and see what helps you over time.</p>
+    <p class="msg ok" id="notice" role="status"></p>
+
+    <section class="card" aria-labelledby="in-h">
+      <h2 id="in-h">Sign in</h2>
+      <form id="signin" novalidate>
+        <label for="in-user">Username</label>
+        <input type="text" id="in-user" name="username" autocomplete="username" required>
+        <label for="in-pass">Password</label>
+        <input type="password" id="in-pass" name="password" autocomplete="current-password" required>
+        <div class="row"><button type="submit">Sign in</button></div>
+        <p class="msg" id="in-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="up-h">
+      <h2 id="up-h">New here? Create an account</h2>
+      <form id="signup" novalidate>
+        <label for="up-user">Username <span class="hint">3–20 lowercase letters, numbers, or _</span></label>
+        <input type="text" id="up-user" name="username" autocomplete="username" required>
+        <label for="up-name">Display name <span class="hint">what we call you</span></label>
+        <input type="text" id="up-name" name="displayName" autocomplete="nickname" required>
+        <label for="up-pass">Password <span class="hint">8–72 characters</span></label>
+        <input type="password" id="up-pass" name="password" autocomplete="new-password" required>
+        <div class="row"><button type="submit">Create account</button></div>
+        <p class="msg" id="up-msg" role="alert"></p>
+      </form>
+      <p class="small muted">Use a made-up username. Unwind doesn't ask for your email or real name.</p>
+    </section>
+  </main>
+  <footer class="foot">Unwind is a class project, not medical advice.</footer>
+  <script src="/js/api.js"></script>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(location.search);
+      const notice = document.getElementById('notice');
+      if (params.has('bye')) showMsg(notice, 'You are signed out.', 'ok');
+      if (params.has('signedOut')) showMsg(notice, 'Please sign in to continue.', 'ok');
+      // Already signed in? Skip straight to playing.
+      if ((await Api.get('/api/me')).ok) location.href = '/play.html';
+    })();
+
+    function wire(formId, url, msgId) {
+      document.getElementById(formId).addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const button = form.querySelector('button');
+        button.disabled = true;
+        const body = Object.fromEntries(new FormData(form));
+        const res = await Api.post(url, body);
+        button.disabled = false;
+        if (res.ok) location.href = '/play.html';
+        else showMsg(document.getElementById(msgId), res.data.error || 'Something went wrong.');
+      });
+    }
+    wire('signin', '/api/login', 'in-msg');
+    wire('signup', '/api/signup', 'up-msg');
+  </script>
+</body>
+</html>
