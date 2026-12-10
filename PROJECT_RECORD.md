@@ -373,7 +373,7 @@ The task, with no coaching:
 - **Her suggestions** (paraphrased):
   1. The history page could look more visually appealing.
   2. The small body text was in a plain default font.
-- **Her issue:** TODO: link to the GitHub issue
+- **Her issue:** [issue #3](https://github.com/joycerhee/is218-unwind/issues/3). I wrote it up from what she told me, and it says so.
 
 ### The fix and the retry
 
@@ -426,4 +426,6 @@ These ran again after Jiyeon's fix (history redesign and font) and all passed.
 
 ### Review 4 submission lines
 
-TODO: fill in after the retry.
+- **Changed:** Redesigned the history page and bundled the Inter font after Jiyeon's review ([issue #3](https://github.com/joycerhee/is218-unwind/issues/3)).
+- **Checked:** Jiyeon did the full task uncoached and it all worked; after the fix, 51 unit/integration + 18 browser tests and CI pass.
+- **Next:** Jiyeon's retry on the new history page, then the final demo.
