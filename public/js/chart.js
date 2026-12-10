@@ -23,13 +23,32 @@ function drawStressChart(container, points) {
   // the two lines
   for (const [key, color] of [['before', '#b5523b'], ['after', '#2f6f62']]) {
     const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join(' ');
-    parts.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="3" />`);
+    parts.push(`<path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />`);
     points.forEach((p, i) => {
       parts.push(`<circle cx="${x(i).toFixed(1)}" cy="${y(p[key]).toFixed(1)}" r="5" fill="${color}"><title>${key}: ${p[key]}</title></circle>`);
     });
   }
 
   container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line graph of stress before and after, ${n} point${n === 1 ? '' : 's'}. Exact numbers are in the table.">${parts.join('')}</svg>`;
+}
+
+// One round on its own: a "before" dot, an "after" dot, and a line between them.
+function drawRoundChart(container, before, after) {
+  const W = Math.max(300, Math.min(640, container.clientWidth || 640)), H = 240, padT = 24, padB = 40;
+  const y = (stress) => padT + ((5 - stress) * (H - padT - padB)) / 4;
+  const x1 = W * 0.3, x2 = W * 0.7;
+  const color = after < before ? '#2f6f62' : after > before ? '#b5523b' : '#6b6470';
+  const parts = [];
+  for (let s = 1; s <= 5; s += 1) {
+    parts.push(`<line x1="36" x2="${W - 16}" y1="${y(s)}" y2="${y(s)}" stroke="#e3dbcf" />`);
+    parts.push(`<text x="26" y="${y(s) + 4}" font-size="12" text-anchor="end" fill="#6b6470">${s}</text>`);
+  }
+  parts.push(`<path d="M${x1},${y(before)} L${x2},${y(after)}" pathLength="1" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" />`);
+  parts.push(`<circle cx="${x1}" cy="${y(before)}" r="8" fill="#b5523b"><title>before: ${before}</title></circle>`);
+  parts.push(`<circle cx="${x2}" cy="${y(after)}" r="8" fill="#2f6f62"><title>after: ${after}</title></circle>`);
+  parts.push(`<text x="${x1}" y="${H - 12}" font-size="12" text-anchor="middle" fill="#6b6470">before</text>`);
+  parts.push(`<text x="${x2}" y="${H - 12}" font-size="12" text-anchor="middle" fill="#6b6470">after</text>`);
+  container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="This round: stress ${before} before, ${after} after.">${parts.join('')}</svg>`;
 }
 
 function escapeText(s) {

@@ -3,71 +3,236 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unwind · Sign in</title>
-  <link rel="stylesheet" href="/css/app.css">
+  <title>Unwind</title>
+  <link rel="stylesheet" href="/css/unwind.css">
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top"><div class="bar"><span class="brand">Unwind</span></div></header>
-  <main id="main">
-    <h1>Unwind</h1>
-    <p class="muted">Rate your stress, play a 2-minute calming game, rate it again, and see what helps you over time.</p>
-    <p class="msg ok" id="notice" role="status"></p>
+<body class="at-desk">
+  <a class="skip" href="#laptop">Skip to start</a>
 
-    <section class="card" aria-labelledby="in-h">
-      <h2 id="in-h">Sign in</h2>
-      <form id="signin" novalidate>
-        <label for="in-user">Username</label>
-        <input type="text" id="in-user" name="username" autocomplete="username" required>
-        <label for="in-pass">Password</label>
-        <input type="password" id="in-pass" name="password" autocomplete="current-password" required>
-        <div class="row"><button type="submit">Sign in</button></div>
-        <p class="msg" id="in-msg" role="alert"></p>
-      </form>
-    </section>
+  <!-- Always on top: brand + account links -->
+  <header class="corner">
+    <a class="wordmark" href="/">unwind</a>
+    <nav class="corner-links" aria-label="Account">
+      <span id="who" class="who"></span>
+      <a id="nav-history" href="/history.html" hidden>History</a>
+      <a id="nav-login" href="/login.html">Log in</a>
+    </nav>
+  </header>
 
-    <section class="card" aria-labelledby="up-h">
-      <h2 id="up-h">New here? Create an account</h2>
-      <form id="signup" novalidate>
-        <label for="up-user">Username <span class="hint">3–20 lowercase letters, numbers, or _</span></label>
-        <input type="text" id="up-user" name="username" autocomplete="username" required>
-        <label for="up-name">Display name <span class="hint">what we call you</span></label>
-        <input type="text" id="up-name" name="displayName" autocomplete="nickname" required>
-        <label for="up-pass">Password <span class="hint">8–72 characters</span></label>
-        <input type="password" id="up-pass" name="password" autocomplete="new-password" required>
-        <div class="row"><button type="submit">Create account</button></div>
-        <p class="msg" id="up-msg" role="alert"></p>
-      </form>
-      <p class="small muted">Use a made-up username. Unwind doesn't ask for your email or real name.</p>
-    </section>
-  </main>
-  <footer class="foot">Unwind is a class project, not medical advice.</footer>
+  <!-- ========== 0. The messy desk ========== -->
+  <section class="stage desk-stage is-on" id="stage-desk" aria-labelledby="desk-h">
+    <h1 class="sr-only" id="desk-h">Unwind. Too much on your plate? Open the laptop to start.</h1>
+    <div class="desk" id="desk">
+      <div class="clutter" aria-hidden="true">
+        <div class="paper p1" data-depth="10"><b>Calc II · Problem Set 7</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper p2" data-depth="6"><b>Essay draft (v4??)</b><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="paper p3" data-depth="14"><b>Lab report</b><i></i><i></i><i></i><i></i></div>
+
+        <div class="note yellow n1" data-depth="22">study for final!!<br>ch. 9–12</div>
+        <div class="note pink n2" data-depth="18">essay due FRI</div>
+        <div class="note blue n3" data-depth="26">group mtg 7pm<br>(bring laptop)</div>
+        <div class="note green n4" data-depth="16">email prof<br>re: extension</div>
+        <div class="note yellow n5" data-depth="30">laundry<br>groceries<br>call mom</div>
+        <div class="note orange n6" data-depth="20">DUE<br>TOMORROW</div>
+        <div class="note pink n7" data-depth="24">read 40 pgs</div>
+        <div class="note blue n8" data-depth="12">quiz wed</div>
+        <div class="note green n9" data-depth="28">pay phone bill</div>
+        <div class="note yellow n10" data-depth="15">to do:<br>☐ hw 5<br>☐ hw 6<br>☐ sleep</div>
+
+        <div class="mug" data-depth="9"></div>
+        <div class="pencil" data-depth="11"></div>
+        <div class="phone" data-depth="8"><span>12 new</span></div>
+      </div>
+
+      <button type="button" class="laptop" id="laptop" aria-describedby="laptop-hint">
+        <span class="lid"><span class="screen" id="screen">
+          <span class="screen-word">unwind</span>
+          <span class="screen-sub">rate · play · breathe</span>
+          <span class="screen-cta">Click to open</span>
+        </span></span>
+        <span class="base"></span>
+        <span class="sr-only">Open the laptop and start</span>
+      </button>
+    </div>
+    <p class="desk-hint" id="laptop-hint">Too much on your plate? Click the laptop.</p>
+  </section>
+
+  <!-- ========== 1. Rate before ========== -->
+  <section class="stage rate-stage" id="stage-before" aria-labelledby="before-h" hidden>
+    <div class="rate-wrap">
+      <p class="eyebrow">Step 1 · check in</p>
+      <h2 id="before-h" tabindex="-1">How stressed are you right now?</h2>
+      <div class="scale" role="group" aria-label="Stress before, 1 is calm and 5 is very stressed" data-when="before"></div>
+      <p class="scale-ends"><span>1 · calm</span><span>5 · very stressed</span></p>
+    </div>
+  </section>
+
+  <!-- ========== 2. Game hub (scrolls) ========== -->
+  <section class="stage hub-stage" id="stage-hub" aria-labelledby="hub-h" hidden>
+    <div class="hub" id="hub">
+
+      <article class="panel intro">
+        <div class="panel-in">
+          <p class="eyebrow">Step 2 · play</p>
+          <h2 id="hub-h" tabindex="-1">Three ways<br>to unwind.</h2>
+          <p class="lead">Some games are here to <b>destress</b> you. Some are <b>just for fun</b>, to get your mind off things.</p>
+          <p>Play as many as you want, in any order. Leave a game whenever you want. No rating until you say you're done.</p>
+          <p class="scroll-cue" aria-hidden="true">scroll <span>↓</span></p>
+        </div>
+        <span class="ghost" aria-hidden="true">UNWIND</span>
+      </article>
+
+      <article class="panel game-panel" data-game="breathing" style="--g1:#0f9b8e;--g2:#7fd8c4" aria-labelledby="t-breathing">
+        <div class="panel-in two">
+          <div class="copy">
+            <p class="eyebrow">Game 01 · <span class="tag">Destress</span></p>
+            <h3 id="t-breathing">Box Breathing</h3>
+            <p class="tagline">In 4. Hold 4. Out 4. Hold 4.</p>
+            <p>Follow the dot around the square for three slow breaths. Slow breathing like this has research behind it.</p>
+            <dl class="meters">
+              <div><dt>Pace</dt><dd><i class="m" style="--n:1"></i></dd></div>
+              <div><dt>Focus</dt><dd><i class="m" style="--n:3"></i></dd></div>
+              <div><dt>Calm</dt><dd><i class="m" style="--n:5"></i></dd></div>
+              <div><dt>Time</dt><dd class="txt">48 sec</dd></div>
+            </dl>
+            <button type="button" class="try" data-play="breathing">Try it <span aria-hidden="true">→</span></button>
+            <p class="played-badge" hidden>✓ played</p>
+          </div>
+          <div class="preview breathe-preview" aria-hidden="true"><div class="pv-box"><i></i></div><p>breathe in</p></div>
+        </div>
+        <span class="ghost" aria-hidden="true">BREATHE</span>
+      </article>
+
+      <article class="panel game-panel" data-game="bubbles" style="--g1:#ff6a2b;--g2:#ffb347" aria-labelledby="t-bubbles">
+        <div class="panel-in two">
+          <div class="copy">
+            <p class="eyebrow">Game 02 · <span class="tag">Destress</span></p>
+            <h3 id="t-bubbles">Bubble Pop</h3>
+            <p class="tagline">Pop. Pop. Pop. That's it.</p>
+            <p>Twenty bubbles. Pop them fast or slow. Nobody's grading this one.</p>
+            <dl class="meters">
+              <div><dt>Pace</dt><dd><i class="m" style="--n:5"></i></dd></div>
+              <div><dt>Focus</dt><dd><i class="m" style="--n:2"></i></dd></div>
+              <div><dt>Calm</dt><dd><i class="m" style="--n:3"></i></dd></div>
+              <div><dt>Time</dt><dd class="txt">~30 sec</dd></div>
+            </dl>
+            <button type="button" class="try" data-play="bubbles">Try it <span aria-hidden="true">→</span></button>
+            <p class="played-badge" hidden>✓ played</p>
+          </div>
+          <div class="preview bubble-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="ghost" aria-hidden="true">POP</span>
+      </article>
+
+      <article class="panel game-panel" data-game="memory" style="--g1:#6c4dff;--g2:#c29bff" aria-labelledby="t-memory">
+        <div class="panel-in two">
+          <div class="copy">
+            <p class="eyebrow">Game 03 · <span class="tag">Just for fun</span></p>
+            <h3 id="t-memory">Memory Match</h3>
+            <p class="tagline">Find the pairs. Forget the to-do list.</p>
+            <p>Sixteen cards, eight pairs. Enough focus to crowd out everything else for a couple minutes.</p>
+            <dl class="meters">
+              <div><dt>Pace</dt><dd><i class="m" style="--n:3"></i></dd></div>
+              <div><dt>Focus</dt><dd><i class="m" style="--n:5"></i></dd></div>
+              <div><dt>Calm</dt><dd><i class="m" style="--n:3"></i></dd></div>
+              <div><dt>Time</dt><dd class="txt">~2 min</dd></div>
+            </dl>
+            <button type="button" class="try" data-play="memory">Try it <span aria-hidden="true">→</span></button>
+            <p class="played-badge" hidden>✓ played</p>
+          </div>
+          <div class="preview memory-preview" aria-hidden="true"><i>🌙</i><i></i><i></i><i>🌿</i><i></i><i>🌙</i><i></i><i></i><i></i></div>
+        </div>
+        <span class="ghost" aria-hidden="true">MATCH</span>
+      </article>
+
+      <article class="panel done-panel" id="done-panel" aria-labelledby="done-h">
+        <div class="panel-in">
+          <p class="eyebrow">Step 3 · check out</p>
+          <h3 id="done-h">Done stressing?</h3>
+          <p class="lead" id="done-text">Play at least one game first. Then rate how you feel and see your graph.</p>
+          <button type="button" class="try dark" id="done-btn">I'm done <span aria-hidden="true">→</span></button>
+          <p class="msg" id="done-msg" role="alert"></p>
+        </div>
+        <span class="ghost" aria-hidden="true">DONE?</span>
+      </article>
+    </div>
+
+    <!-- HUD: what you've played so far -->
+    <div class="hud" id="hud">
+      <span class="hud-label">Tried <b id="hud-count">0</b>/3</span>
+      <span class="hud-dots" aria-hidden="true"><i data-dot="breathing"></i><i data-dot="bubbles"></i><i data-dot="memory"></i></span>
+      <span class="hud-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-done" id="hud-done">Done? <kbd>D</kbd></button>
+    </div>
+    <p class="sr-only" id="hud-live" aria-live="polite"></p>
+  </section>
+
+  <!-- ========== Game overlay ========== -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title" hidden>
+    <div class="ov-top">
+      <p class="eyebrow" id="ov-eyebrow"></p>
+      <button type="button" class="ov-exit" id="ov-exit">Exit <kbd>Esc</kbd></button>
+    </div>
+    <h2 id="ov-title" tabindex="-1"></h2>
+    <p class="ov-status" id="game-status" aria-live="polite"></p>
+    <div class="ov-area" id="game-area"></div>
+    <div class="ov-done" id="ov-done" hidden>
+      <p class="ov-result" id="ov-result" role="status"></p>
+      <div class="row">
+        <button type="button" class="try light" id="ov-back">Back to the games <span aria-hidden="true">→</span></button>
+        <button type="button" class="try ghosty" id="ov-again">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 3. Rate after ========== -->
+  <section class="stage rate-stage after" id="stage-after" aria-labelledby="after-h" hidden>
+    <div class="rate-wrap">
+      <p class="eyebrow">Step 3 · check out</p>
+      <h2 id="after-h" tabindex="-1">How stressed are you now?</h2>
+      <div class="scale" role="group" aria-label="Stress after, 1 is calm and 5 is very stressed" data-when="after"></div>
+      <p class="scale-ends"><span>1 · calm</span><span>5 · very stressed</span></p>
+      <button type="button" class="back-link" id="after-back">← Wait, one more game</button>
+    </div>
+  </section>
+
+  <!-- ========== 4. Results ========== -->
+  <section class="stage results-stage" id="stage-results" aria-labelledby="res-h" hidden>
+    <div class="results">
+      <p class="eyebrow">Your check-in</p>
+      <h2 id="res-h" tabindex="-1"><span id="res-before">–</span><span class="arrow" aria-hidden="true">→</span><span id="res-after">–</span></h2>
+      <p class="res-line" id="res-line"></p>
+      <p class="res-games" id="res-games"></p>
+
+      <div class="res-card">
+        <h3 id="trend-h">Stress over time</h3>
+        <div class="legend"><span><i class="before"></i>Before</span><span><i class="after"></i>After</span></div>
+        <div id="chart" class="chart-anim"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-empty" id="res-empty" hidden>
+          <p><b>No saved data yet.</b> Right now this check-in only lives in this tab.</p>
+          <p>Sign up or log in and we'll save it, so you can track your stress over time.</p>
+          <div class="row">
+            <a class="try dark" href="/login.html?save=1#signup-h">Sign up to save it</a>
+            <a class="try ghosty-dark" href="/login.html?save=1">Log in</a>
+          </div>
+        </div>
+      </div>
+      <p class="msg" id="save-msg" role="status"></p>
+
+      <div class="row center">
+        <button type="button" class="try dark" id="again">Check in again <span aria-hidden="true">↻</span></button>
+        <a class="try ghosty-dark" id="res-history" href="/history.html" hidden>Full history</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="fine">Unwind is a class project, not medical advice.</p>
+
   <script src="/js/api.js"></script>
-  <script>
-    (async () => {
-      const params = new URLSearchParams(location.search);
-      const notice = document.getElementById('notice');
-      if (params.has('bye')) showMsg(notice, 'You are signed out.', 'ok');
-      if (params.has('signedOut')) showMsg(notice, 'Please sign in to continue.', 'ok');
-      // Already signed in? Skip straight to playing.
-      if ((await Api.get('/api/me')).ok) location.href = '/play.html';
-    })();
-
-    function wire(formId, url, msgId) {
-      document.getElementById(formId).addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const button = form.querySelector('button');
-        button.disabled = true;
-        const body = Object.fromEntries(new FormData(form));
-        const res = await Api.post(url, body);
-        button.disabled = false;
-        if (res.ok) location.href = '/play.html';
-        else showMsg(document.getElementById(msgId), res.data.error || 'Something went wrong.');
-      });
-    }
-    wire('signin', '/api/login', 'in-msg');
-    wire('signup', '/api/signup', 'up-msg');
-  </script>
+  <script src="/js/breath-phases.js"></script>
+  <script src="/js/games.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/unwind.js"></script>
 </body>
 </html>

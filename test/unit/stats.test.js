@@ -3,7 +3,13 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { summarize, byDay } = require('../../src/stats');
 
-const c = (before, after, game, created_at) => ({ stress_before: before, stress_after: after, game, created_at });
+// games can be one name or a list of names played in that check-in
+const c = (before, after, games, created_at) => ({
+  stress_before: before,
+  stress_after: after,
+  games: [].concat(games).map((game) => ({ game })),
+  created_at,
+});
 
 test('average drop matches the SPEC example (4,3,5 -> 2,3,2 = 1.67)', () => {
   const s = summarize([c(4, 2, 'memory'), c(3, 3, 'memory'), c(5, 2, 'memory')]);
@@ -27,6 +33,18 @@ test('stress going up counts as a negative drop', () => {
 test('best game is the one with the biggest average drop', () => {
   const s = summarize([c(5, 1, 'breathing'), c(4, 3, 'memory'), c(4, 4, 'memory')]);
   assert.equal(s.bestGame, 'breathing');
+});
+
+test('a check-in with two games counts toward both games', () => {
+  // memory: drops 3 and 0 -> 1.5. bubbles: drop 3 -> 3. bubbles wins.
+  const s = summarize([c(5, 2, ['memory', 'bubbles']), c(4, 4, 'memory')]);
+  assert.equal(s.bestGame, 'bubbles');
+});
+
+test('playing the same game twice in one check-in counts once', () => {
+  const s = summarize([c(5, 1, ['memory', 'memory']), c(3, 3, 'memory'), c(4, 2, 'bubbles')]);
+  // memory: (4 + 0) / 2 = 2, bubbles: 2 -> tie keeps the first one found (memory)
+  assert.equal(s.bestGame, 'memory');
 });
 
 test('byDay averages check-ins from the same day and keeps days in order', () => {

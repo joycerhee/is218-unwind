@@ -9,10 +9,10 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="bar">
-    <a class="brand" href="/play.html">Unwind</a>
+    <a class="brand" href="/">unwind</a>
     <span class="who" id="who"></span>
     <nav class="main" aria-label="Main">
-      <a href="/play.html">Check in</a>
+      <a href="/">Play</a>
       <a href="/history.html">History</a>
       <a href="/account.html">Account</a>
       <button type="button" class="secondary" id="signout">Sign out</button>
@@ -22,11 +22,12 @@
   <main id="main">
     <h1>My history</h1>
     <p class="muted small">Only you can see this page.</p>
+    <p class="msg ok" id="notice" role="status"></p>
 
     <section class="card" id="empty" hidden>
       <h2>No check-ins yet</h2>
       <p>Play a game and your graph shows up here.</p>
-      <a class="btn" href="/play.html">Do my first check-in</a>
+      <a class="btn" href="/">Do my first check-in</a>
     </section>
 
     <div id="filled" hidden>
@@ -52,7 +53,7 @@
       <section class="card" aria-labelledby="list-h">
         <h2 id="list-h">All check-ins</h2>
         <div class="table-wrap"><table>
-          <thead><tr><th scope="col">When</th><th scope="col">Game</th><th scope="col">Score</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <thead><tr><th scope="col">When</th><th scope="col">Games played</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
       </section>

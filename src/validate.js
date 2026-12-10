@@ -4,29 +4,40 @@ const scorers = require('./games/scorers');
 const isStress = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
 const RUN_ID = /^[A-Za-z0-9-]{8,64}$/;
 
+const MAX_GAMES = 30;
+
+// One game from the list. Finished games must have a real result; the scorer for
+// that game checks it (Strategy pattern). Games left early just say finished: false.
+function validateGame(g) {
+  if (!g || !Object.hasOwn(scorers, g.game)) return { ok: false, error: 'Unknown game.' };
+  if (g.finished !== true) return { ok: true, value: { game: g.game, finished: false, score: null } };
+  const scored = scorers[g.game](g.result);
+  if (!scored.ok) return scored;
+  return { ok: true, value: { game: g.game, finished: true, score: scored.score } };
+}
+
 function validateCheckIn(body) {
   const b = body || {};
   if (!isStress(b.stressBefore) || !isStress(b.stressAfter)) {
     return { ok: false, error: 'Stress ratings must be whole numbers from 1 to 5.' };
   }
-  if (!Object.hasOwn(scorers, b.game)) {
-    return { ok: false, error: 'Unknown game.' };
-  }
   if (typeof b.clientRunId !== 'string' || !RUN_ID.test(b.clientRunId)) {
     return { ok: false, error: 'Missing or invalid check-in id.' };
   }
-  const scored = scorers[b.game](b.result);
-  if (!scored.ok) return { ok: false, error: scored.error };
+  if (!Array.isArray(b.games) || b.games.length < 1) {
+    return { ok: false, error: 'Play at least one game before checking out.' };
+  }
+  if (b.games.length > MAX_GAMES) return { ok: false, error: `At most ${MAX_GAMES} games per check-in.` };
 
+  const games = [];
+  for (const g of b.games) {
+    const v = validateGame(g);
+    if (!v.ok) return v;
+    games.push(v.value);
+  }
   return {
     ok: true,
-    value: {
-      game: b.game,
-      score: scored.score,
-      stressBefore: b.stressBefore,
-      stressAfter: b.stressAfter,
-      clientRunId: b.clientRunId,
-    },
+    value: { stressBefore: b.stressBefore, stressAfter: b.stressAfter, clientRunId: b.clientRunId, games },
   };
 }
 

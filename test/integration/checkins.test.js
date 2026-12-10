@@ -6,13 +6,39 @@ test('save a check-in and find it in history and stats', async () => {
   const { app } = makeApp();
   const agent = await signUp(app);
   const saved = await agent.post('/api/checkins').send(checkIn()).expect(201);
-  assert.equal(saved.body.checkIn.score, 12);
+  assert.deepEqual(saved.body.checkIn.games, [{ game: 'memory', finished: true, score: 12 }]);
 
   const list = await agent.get('/api/checkins').expect(200);
   assert.equal(list.body.checkIns.length, 1);
 
   const stats = await agent.get('/api/stats').expect(200);
   assert.equal(stats.body.summary.avgDrop, 2);
+});
+
+test('one check-in with three games keeps all three, in order', async () => {
+  const { app } = makeApp();
+  const agent = await signUp(app);
+  const games = [
+    { game: 'bubbles', finished: true, result: { seconds: 8 } },
+    { game: 'breathing', finished: false },
+    { game: 'memory', finished: true, result: { moves: 14 } },
+  ];
+  await agent.post('/api/checkins').send(checkIn({ games, stressBefore: 5, stressAfter: 2 })).expect(201);
+  const [row] = (await agent.get('/api/checkins').expect(200)).body.checkIns;
+  assert.deepEqual(row.games.map((g) => [g.game, g.finished, g.score]), [
+    ['bubbles', true, 8],
+    ['breathing', false, null],
+    ['memory', true, 14],
+  ]);
+});
+
+test('a bad game result saves nothing at all (not even the ratings)', async () => {
+  const { app, db } = makeApp();
+  const agent = await signUp(app);
+  const games = [{ game: 'bubbles', finished: true, result: { seconds: 8 } }, { game: 'memory', finished: true, result: { moves: 1 } }];
+  await agent.post('/api/checkins').send(checkIn({ games })).expect(400);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM check_ins').get().n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM check_in_games').get().n, 0);
 });
 
 test('signed out: cannot save or read', async () => {
@@ -29,6 +55,7 @@ test('repeated save with the same id makes only one row', async () => {
   const again = await agent.post('/api/checkins').send(body).expect(200);
   assert.equal(again.body.duplicate, true);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM check_ins').get().n, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM check_in_games').get().n, 1);
 });
 
 test('invalid stress is rejected and nothing is saved', async () => {

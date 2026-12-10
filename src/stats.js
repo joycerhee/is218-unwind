@@ -10,10 +10,13 @@ function summarize(checkIns) {
   }
   const drops = checkIns.map((c) => c.stress_before - c.stress_after);
 
-  // Average drop per game, then pick the biggest.
+  // For each game: the average drop of the check-ins that included it. Then pick the biggest.
+  // A game played twice in one check-in still counts that check-in once.
   const perGame = {};
   for (const c of checkIns) {
-    (perGame[c.game] ||= []).push(c.stress_before - c.stress_after);
+    for (const game of new Set((c.games || []).map((g) => g.game))) {
+      (perGame[game] ||= []).push(c.stress_before - c.stress_after);
+    }
   }
   let bestGame = null;
   let bestDrop = -Infinity;

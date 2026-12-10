@@ -2,6 +2,8 @@
 (async () => {
   if (!(await requireUser())) return;
   const $ = (id) => document.getElementById(id);
+  const saved = Number(new URLSearchParams(location.search).get('saved'));
+  if (saved > 0) showMsg($('notice'), `Saved ${saved} check-in${saved === 1 ? '' : 's'} you played before signing in.`, 'ok');
 
   const [list, stats] = await Promise.all([Api.get('/api/checkins'), Api.get('/api/stats')]);
   const checkIns = list.data.checkIns || [];
@@ -30,7 +32,8 @@
   const when = (s) => new Date(`${s.replace(' ', 'T')}Z`).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   for (const c of checkIns) {
     const tr = document.createElement('tr');
-    for (const text of [when(c.created_at), GAME_NAMES[c.game], scoreText(c.game, c.score), c.stress_before, c.stress_after]) {
+    const games = c.games.map((g) => `${GAME_NAMES[g.game]} (${g.finished ? scoreText(g.game, g.score) : 'left early'})`).join(', ');
+    for (const text of [when(c.created_at), games, c.stress_before, c.stress_after]) {
       const td = document.createElement('td');
       td.textContent = text;
       tr.appendChild(td);

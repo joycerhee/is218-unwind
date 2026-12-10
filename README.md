@@ -1,6 +1,6 @@
 # Unwind
 
-IS218-003 creative project: sign in, play a short calming mini game, rate your stress before and after, and track it over time in a private history.
+IS218-003 creative project: click into a laptop on a messy desk, rate your stress, play as many calming mini games as you want, rate it again, and see if it went up or down. Sign in to keep your check-ins and track them over time.
 
 - Research site + SPEC: https://joycerhee.github.io/is218-unwind/
 - Project record: [PROJECT_RECORD.md](PROJECT_RECORD.md)
@@ -17,23 +17,26 @@ npm install
 npm start
 ```
 
-Open **http://localhost:3000**, create an account (make up a username), and check in.
+Open **http://localhost:3000** and click the laptop. You can play without an account. Log in (top right) to save your check-ins.
 
 Data is saved in `data/unwind.db` (a SQLite file), so it's still there after you stop and restart the server. To start fresh, stop the server and delete `data/unwind.db`.
 
 ## What it does
 
-1. **Sign up / sign in / sign out.** Passwords are hashed with bcrypt. Logins are handled by Passport.
-2. **Check in.** Rate stress 1–5 → play Memory Match, Bubble Pop, or Box Breathing → rate again → save.
-3. **History.** Only your own check-ins: summary, a before/after graph (by check-in or by day), and a table.
-4. **Account.** Change your display name. Change your password (needs the current one). That signs out your other devices and keeps your history.
+1. **The desk.** A messy desk with homework and sticky notes. Click the laptop and the page zooms into its screen.
+2. **Rate before.** How stressed are you, 1–5.
+3. **The games.** Scroll through Box Breathing, Bubble Pop, and Memory Match. Each one says what kind of game it is (destress or just for fun). Play any of them, as many times as you want, and leave a game whenever you want (Exit or Esc).
+4. **"Done stressing?"** At the bottom (or the Done button / D key). Rate your stress again.
+5. **Results.** Before → after, and a graph. Signed in: the check-in is saved and the graph shows all your check-ins. Not signed in: it shows this one and asks you to sign up or log in; if you do, it gets saved then.
+6. **History.** Only your own check-ins: summary, a before/after graph (by check-in or by day), and a table.
+7. **Account.** Sign up / sign in / sign out (bcrypt + Passport). Change your display name. Change your password (needs the current one), which signs out your other devices and keeps your history.
 
 ## Tests
 
 ```bash
-npm test                  # 43 unit + integration tests (node:test + supertest)
+npm test                  # 51 unit + integration tests (node:test + supertest)
 npx playwright install chromium   # once, for browser tests
-npm run test:e2e          # 12 browser tests, desktop + iPhone size (Playwright)
+npm run test:e2e          # 16 browser tests, desktop + iPhone size (Playwright)
 npm run lint              # ESLint
 ```
 
@@ -48,9 +51,11 @@ GitHub Actions runs lint, `npm test`, and the browser tests on every push (`.git
 | `src/auth.js` | Passport sign-in rules, bcrypt, signing out old devices |
 | `src/validate.js` | Checks input before anything is saved |
 | `src/games/scorers.js` | One scorer per game (Strategy pattern) |
-| `src/repos/users.js`, `src/repos/checkins.js` | The only files with SQL. Every check-in query includes `user_id`. |
+| `src/repos/users.js`, `src/repos/checkins.js` | The only files with SQL. Every check-in query includes `user_id`. A check-in and its games save together or not at all. |
 | `src/stats.js` | Averages and by-day grouping for the dashboard |
 | `src/sessionStore.js` | Keeps logins in SQLite so a restart doesn't sign you out |
-| `public/` | The pages and the three games |
+| `public/index.html`, `public/js/unwind.js`, `public/css/unwind.css` | The desk, zoom, rating, game hub, and results |
+| `public/js/games.js` | The three games |
+| `public/login.html`, `history.html`, `account.html` | Sign in, private history, account |
 
 Unwind is a class project, not medical advice.

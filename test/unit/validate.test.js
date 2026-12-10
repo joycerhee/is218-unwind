@@ -3,12 +3,47 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { validateCheckIn, validateSignup } = require('../../src/validate');
 
-const good = { game: 'memory', result: { moves: 12 }, stressBefore: 4, stressAfter: 2, clientRunId: 'run-abc12345' };
+const good = {
+  games: [{ game: 'memory', finished: true, result: { moves: 12 } }],
+  stressBefore: 4,
+  stressAfter: 2,
+  clientRunId: 'run-abc12345',
+};
 
-test('a typical check-in is valid and gets a score', () => {
+test('a typical check-in is valid and each finished game gets a score', () => {
   const r = validateCheckIn(good);
   assert.equal(r.ok, true);
-  assert.equal(r.value.score, 12);
+  assert.equal(r.value.games[0].score, 12);
+});
+
+test('several games in one check-in, including one left early', () => {
+  const r = validateCheckIn({
+    ...good,
+    games: [
+      { game: 'bubbles', finished: true, result: { seconds: 9.34 } },
+      { game: 'breathing', finished: false },
+      { game: 'memory', finished: true, result: { moves: 20 } },
+    ],
+  });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.value.games.map((g) => g.score), [9.3, null, 20]);
+  assert.equal(r.value.games[1].finished, false);
+});
+
+test('no games played is rejected', () => {
+  assert.equal(validateCheckIn({ ...good, games: [] }).ok, false);
+  assert.equal(validateCheckIn({ ...good, games: undefined }).ok, false);
+});
+
+test('a finished game with a bad result is rejected', () => {
+  const r = validateCheckIn({ ...good, games: [{ game: 'memory', finished: true, result: { moves: 2 } }] });
+  assert.equal(r.ok, false);
+  assert.match(r.error, /Memory Match/);
+});
+
+test('more than 30 games is rejected', () => {
+  const games = Array.from({ length: 31 }, () => ({ game: 'bubbles', finished: false }));
+  assert.equal(validateCheckIn({ ...good, games }).ok, false);
 });
 
 test('stress 1 and 5 are allowed (boundaries)', () => {
@@ -24,7 +59,8 @@ for (const bad of [0, 6, 3.5, 'abc', null, undefined]) {
 }
 
 test('an unknown game is rejected', () => {
-  assert.equal(validateCheckIn({ ...good, game: 'poker' }).ok, false);
+  assert.equal(validateCheckIn({ ...good, games: [{ game: 'poker', finished: false }] }).ok, false);
+  assert.equal(validateCheckIn({ ...good, games: [{ game: '__proto__', finished: false }] }).ok, false);
 });
 
 test('a missing or weird client run id is rejected', () => {

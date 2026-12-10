@@ -1,9 +1,11 @@
-// The three mini games. Each one draws itself into `area`, and when it's finished
-// calls onDone(result) with the raw result the server's scorer expects.
+// The three mini games. Each one draws itself into `area`, calls onStart() the first
+// time you actually do something, and when it's finished calls onDone(result) with the
+// raw result the server's scorer expects. Each returns a stop() function for leaving early.
 const Games = {};
+const noop = () => {};
 
 // ---------- Memory Match: 16 cards, 8 pairs ----------
-Games.memory = function (area, setStatus, onDone) {
+Games.memory = function (area, setStatus, onDone, onStart = noop) {
   const faces = [
     ['🌿', 'leaf'], ['🌊', 'wave'], ['🌙', 'moon'], ['☁️', 'cloud'],
     ['🍵', 'tea'], ['🌸', 'flower'], ['⭐', 'star'], ['🐚', 'shell'],
@@ -13,6 +15,7 @@ Games.memory = function (area, setStatus, onDone) {
   let busy = false;
   let moves = 0;
   let matched = 0;
+  let timer = null;
 
   const grid = document.createElement('div');
   grid.className = 'memory';
@@ -40,6 +43,7 @@ Games.memory = function (area, setStatus, onDone) {
 
   function flip(b, emoji, name, i) {
     if (busy || b.classList.contains('up')) return;
+    onStart();
     show(b, emoji, name, i);
     if (!first) {
       first = { b, i, name };
@@ -57,13 +61,14 @@ Games.memory = function (area, setStatus, onDone) {
       first = null;
       busy = true;
       setStatus(`Moves: ${moves}. Not a match. Pairs found: ${matched} of 8.`);
-      setTimeout(() => { hide(prev.b, prev.i); hide(b, i); busy = false; }, 900);
+      timer = setTimeout(() => { hide(prev.b, prev.i); hide(b, i); busy = false; }, 900);
     }
   }
+  return () => clearTimeout(timer);
 };
 
 // ---------- Bubble Pop: 20 bubbles, timed from the first pop ----------
-Games.bubbles = function (area, setStatus, onDone) {
+Games.bubbles = function (area, setStatus, onDone, onStart = noop) {
   let left = 20;
   let started = null;
   const wrap = document.createElement('div');
@@ -73,7 +78,10 @@ Games.bubbles = function (area, setStatus, onDone) {
     b.type = 'button';
     b.setAttribute('aria-label', `Bubble ${i}`);
     b.addEventListener('click', () => {
-      if (started === null) started = performance.now();
+      if (started === null) {
+        started = performance.now();
+        onStart();
+      }
       b.classList.add('popped');
       b.disabled = true;
       left -= 1;
@@ -90,10 +98,11 @@ Games.bubbles = function (area, setStatus, onDone) {
   }
   area.appendChild(wrap);
   setStatus('20 bubbles left. Take your time.');
+  return noop;
 };
 
 // ---------- Box Breathing: 3 breaths of 16 seconds ----------
-Games.breathing = function (area, setStatus, onDone) {
+Games.breathing = function (area, setStatus, onDone, onStart = noop) {
   const BREATHS = 3;
   const { phaseAt, BREATH_MS, SIDE_MS } = window.BreathPhases;
   area.innerHTML = `
@@ -124,6 +133,7 @@ Games.breathing = function (area, setStatus, onDone) {
   }
 
   area.querySelector('#b-start').addEventListener('click', (e) => {
+    onStart();
     e.target.hidden = true;
     const stop = area.querySelector('#b-stop');
     stop.hidden = false;
@@ -148,6 +158,7 @@ Games.breathing = function (area, setStatus, onDone) {
     }, 100);
     stop.addEventListener('click', () => finish(phaseAt(performance.now() - t0).breath), { once: true });
   });
+  return () => clearInterval(timer);
 };
 
 function shuffle(list) {

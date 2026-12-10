@@ -25,8 +25,7 @@ async function signUp(app, username = 'demo1', password = 'calm-pass-1') {
 
 let runCounter = 0;
 const checkIn = (overrides = {}) => ({
-  game: 'memory',
-  result: { moves: 12 },
+  games: [{ game: 'memory', finished: true, result: { moves: 12 } }],
   stressBefore: 4,
   stressAfter: 2,
   clientRunId: `test-run-${Date.now()}-${runCounter++}`,

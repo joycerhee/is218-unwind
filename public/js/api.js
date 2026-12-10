@@ -22,10 +22,11 @@ function showMsg(el, text, kind = 'error') {
 }
 
 // Pages that need you signed in call this first. Not signed in → go to the sign-in page.
+// (The main page works signed out, so it doesn't call this.)
 async function requireUser() {
   const res = await Api.get('/api/me');
   if (!res.ok) {
-    window.location.href = '/index.html?signedOut=1';
+    window.location.href = '/login.html?signedOut=1';
     return null;
   }
   drawTopBar(res.data.user);
@@ -44,7 +45,7 @@ function drawTopBar(user) {
     out.dataset.wired = '1';
     out.addEventListener('click', async () => {
       await Api.post('/api/logout');
-      window.location.href = '/index.html?bye=1';
+      window.location.href = '/login.html?bye=1';
     });
   }
 }
@@ -54,4 +55,18 @@ function scoreText(game, score) {
   if (game === 'memory') return `${score} moves`;
   if (game === 'bubbles') return `${score} sec`;
   return `${score} breath${score === 1 ? '' : 's'}`;
+}
+
+// Check-ins played while signed out wait in this tab (sessionStorage) until you sign in.
+// Saving is safe to repeat: the server ignores a clientRunId it already has.
+async function savePendingRounds() {
+  let pending = [];
+  try { pending = JSON.parse(sessionStorage.getItem('unwind.pending') || '[]'); } catch { /* bad data: drop it */ }
+  let saved = 0;
+  for (const round of pending) {
+    const res = await Api.post('/api/checkins', round);
+    if (res.ok) saved += 1;
+  }
+  sessionStorage.removeItem('unwind.pending');
+  return saved;
 }
