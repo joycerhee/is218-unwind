@@ -185,7 +185,7 @@ Short version: short casual games and brief breathing exercises both have early,
 - **Issue:** https://github.com/joycerhee/is218-unwind/issues/1
 - **My response:** Act. They're right: I used "session" for two different things.
 - **Change:** One round is now a **check-in**. Logging in is **signing in on a device**. Story 4 now says history stays when you change your password. I added a short "Words I use" list and a test case for it.
-- **Retry:** TODO, waiting for them to reread story 4.
+- **Retry:** Ashlee reread story 4 and said it's clear now. Issue closed.
 
 ### Review 1 submission lines
 
@@ -214,7 +214,7 @@ The SPEC is on the research site: https://joycerhee.github.io/is218-unwind/#spec
 **What I revised from Review 1:**
 - "Session" → "check-in" everywhere (Ashlee's feedback, [issue #1](https://github.com/joycerhee/is218-unwind/issues/1)).
 - Added exact error messages and the empty-state text.
-- Reworded why "share with friends" is cut, so it ties to the app's purpose (Jiyeon Choi's SPEC review, paraphrased, [issue #2](https://github.com/joycerhee/is218-unwind/issues/2)).
+- Reworded why "share with friends" is cut, so it ties to the app's purpose (Jiyeon Choi's SPEC review, paraphrased, [issue #2](https://github.com/joycerhee/is218-unwind/issues/2)). Retry: she said the reason makes sense now.
 - Added a worked example for the average-drop math (before 4,3,5 / after 2,3,2 → 1.67), so the unit test has a known answer before I write code.
 
 **Status:** all planned. Nothing has run yet.
