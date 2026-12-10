@@ -27,17 +27,39 @@
   $('s-before').textContent = summary.avgBefore;
   $('s-after').textContent = summary.avgAfter;
   $('s-best').textContent = GAME_NAMES[summary.bestGame];
+  $('s-best-tile').dataset.game = summary.bestGame;
+  // Big number up top: minus = stress went down (good)
+  $('big-change').textContent = drop > 0 ? `−${drop}` : drop < 0 ? `+${-drop}` : '±0';
+  $('big-change').dataset.trend = drop > 0 ? 'down' : drop < 0 ? 'up' : 'same';
 
-  // Table: newest first
+  // List: newest first. Text only (textContent), never HTML from the server.
   const when = (s) => new Date(`${s.replace(' ', 'T')}Z`).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const cell = (tr, text, className) => {
+    const td = document.createElement('td');
+    if (className) td.className = className;
+    if (text !== undefined) td.textContent = text;
+    tr.appendChild(td);
+    return td;
+  };
   for (const c of checkIns) {
     const tr = document.createElement('tr');
-    const games = c.games.map((g) => `${GAME_NAMES[g.game]} (${g.finished ? scoreText(g.game, g.score) : 'left early'})`).join(', ');
-    for (const text of [when(c.created_at), games, c.stress_before, c.stress_after]) {
-      const td = document.createElement('td');
-      td.textContent = text;
-      tr.appendChild(td);
+    cell(tr, when(c.created_at), 'when');
+    const gamesTd = cell(tr, undefined, 'games');
+    for (const g of c.games) {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.dataset.game = g.game;
+      chip.textContent = `${GAME_NAMES[g.game]} (${g.finished ? scoreText(g.game, g.score) : 'left early'})`;
+      gamesTd.appendChild(chip);
     }
+    cell(tr, c.stress_before, 'num before');
+    cell(tr, c.stress_after, 'num after');
+    const d = c.stress_before - c.stress_after;
+    const badge = document.createElement('span');
+    badge.className = `badge ${d > 0 ? 'down' : d < 0 ? 'up' : 'same'}`;
+    badge.textContent = d > 0 ? `↓ ${d}` : d < 0 ? `↑ ${-d}` : 'same';
+    badge.setAttribute('aria-label', d > 0 ? `down ${d}` : d < 0 ? `up ${-d}` : 'no change');
+    cell(tr, undefined, 'change').appendChild(badge);
     $('rows').appendChild(tr);
   }
 

@@ -363,19 +363,33 @@ The portfolio case study will link the code and these tests.
 
 ### The task I gave my classmate
 
-TODO: real classmate review. Name, date, and how they ran it (their own laptop from the README, or mine).
+**Reviewer:** Jiyeon Choi, Dec 10, 2026. TODO: how she ran it (her laptop from the README, or mine).
 
-The task, word for word, with no coaching after this:
+The task, with no coaching:
 
-> Open Unwind. Sign up with a made-up username. Rate your stress, play at least one game, and finish. Sign out. Sign back in and find what you just saved in your history. Then change your display name on the Account page.
+> Open Unwind. Sign up with a made-up username. Rate your stress, play at least one game, and finish. Sign out. Sign back in and find what you just saved in your history. Then change your display name and your password on the Account page.
 
-- **What they did and where they got stuck:** TODO: real classmate review
-- **Their issue:** TODO: link to the GitHub issue they open
+- **What happened** (my summary of what Jiyeon told me, not her exact words): she got through all of it. Sign-up, the game, saving, signing out and back in, finding the check-in in history, and changing her display name and password all worked.
+- **Her suggestions** (paraphrased):
+  1. The history page could look more visually appealing.
+  2. The small body text was in a plain default font.
+- **Her issue:** TODO: link to the GitHub issue
 
 ### The fix and the retry
 
-- **What I changed:** TODO, after the issue
-- **Retry:** TODO: the same classmate repeats the task. Their result, in their words.
+- **What I changed:**
+  1. **History page redesign** (`public/history.html`, `public/js/history.js`, `public/css/app.css`):
+     - a big average-change number at the top, green when stress went down
+     - before/after tiles in the same colors as the graph
+     - a "Helps most" tile in that game's color
+     - a pill-style toggle for the graph
+     - each check-in shows its games as colored chips plus a ↓/↑ change badge
+     - a friendlier empty state
+     - on phones the list turns into stacked rows, so nothing gets cut off
+  2. **Font:** the CSS asked for Inter, but most Macs don't have it installed, so the browser fell back to a default font. Inter is now bundled with the app (`public/fonts/`, SIL Open Font License), so it looks the same on every computer and works offline. The play-only page embeds it too.
+- **Checked after the fix:** lint clean, `npm test` 51 passed, `npm run test:e2e` 18 passed (2 skipped on purpose). Screenshots of the history page with 5 check-ins and with none, on desktop and phone: no sideways scrolling, and the browser reports Inter as loaded.
+- **Retry:** TODO: Jiyeon looks at the history page again and says what she thinks, in her words.
+- **Swap:** TODO: I try Jiyeon's app without coaching and leave my notes in her repo.
 
 ### Setup someone can follow
 
@@ -392,18 +406,18 @@ There's also a play-only copy with no install: https://joycerhee.github.io/is218
 | `npm run lint` | Clean |
 | **CI on GitHub** | Passed on every push today. Latest run: https://github.com/joycerhee/is218-unwind/actions |
 
-These ran on the code before the classmate's fix. TODO: rerun after the fix and update this table.
+These ran again after Jiyeon's fix (history redesign and font) and all passed.
 
 ### Design pattern, AI, and how I checked it
 
 - **Pattern:** Strategy. Each game has its own scorer in `src/games/scorers.js`, and the save code just calls `scorers[game](result)`. Adding a game means adding one scorer, not editing the save route. Details in [Integrated Build](#design-pattern-result-strategy-vs-ifelse).
 - **What AI helped with:** Claude wrote most of the code and tests from my SPEC, and built the desk/laptop redesign from my idea and example screenshots.
-- **How I checked it:** unit tests written first and seen failing, automated tests for every Review 3 check, CI on every push, and screenshots of every screen on desktop and phone. TODO: my own run-through on my Mac.
+- **How I checked it:** unit tests written first and seen failing, automated tests for every Review 3 check, CI on every push, and screenshots of every screen on desktop and phone. TODO: my own full run-through on my Mac.
 
 ### Checked vs. still planned
 
-- **Checked:** everything in the tests table above, and CI.
-- **Still planned:** the classmate task and retry (above), Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own run-through on my Mac.
+- **Checked:** everything in the tests table above, CI, and Jiyeon's run-through.
+- **Still planned:** Jiyeon's retry and my test of her app (above), Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own full run-through on my Mac.
 
 ### Links
 

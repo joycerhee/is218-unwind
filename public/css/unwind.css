@@ -12,6 +12,8 @@
   --ease: cubic-bezier(.7, 0, .2, 1);
   --pop: cubic-bezier(.2, .9, .2, 1.15);
 }
+/* Inter, bundled with the app (SIL Open Font License, see fonts/Inter-OFL-LICENSE.txt) */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; font: 17px/1.5 var(--sans); color: var(--ink); background: #2a1c12; overflow: hidden; }

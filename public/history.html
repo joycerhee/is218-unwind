@@ -19,41 +19,48 @@
     </nav>
   </div></header>
 
-  <main id="main">
+  <main id="main" class="history">
+    <p class="eyebrow">Only you can see this page</p>
     <h1>My history</h1>
-    <p class="muted small">Only you can see this page.</p>
     <p class="msg ok" id="notice" role="status"></p>
 
-    <section class="card" id="empty" hidden>
+    <section class="card empty-state" id="empty" hidden>
+      <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <h2>No check-ins yet</h2>
       <p>Play a game and your graph shows up here.</p>
       <a class="btn" href="/">Do my first check-in</a>
     </section>
 
     <div id="filled" hidden>
-      <p class="card" id="headline"></p>
+      <section class="hero-stat" aria-labelledby="headline">
+        <p class="big-change" id="big-change" aria-hidden="true"></p>
+        <p class="headline" id="headline"></p>
+      </section>
+
       <div class="stats">
         <div class="stat">Check-ins<b id="s-count"></b></div>
-        <div class="stat">Avg. before<b id="s-before"></b></div>
-        <div class="stat">Avg. after<b id="s-after"></b></div>
-        <div class="stat">Helps most<b id="s-best"></b></div>
+        <div class="stat warm">Avg. before<b id="s-before"></b></div>
+        <div class="stat calm">Avg. after<b id="s-after"></b></div>
+        <div class="stat best" id="s-best-tile">Helps most<b id="s-best"></b></div>
       </div>
 
-      <section class="card chart" aria-labelledby="chart-h" style="margin-top:1rem">
-        <h2 id="chart-h">Stress over time</h2>
-        <div class="row toggle" role="group" aria-label="Group the graph">
-          <button type="button" id="by-checkin" aria-pressed="true">By check-in</button>
-          <button type="button" id="by-day" aria-pressed="false">By day</button>
+      <section class="card chart" aria-labelledby="chart-h">
+        <div class="card-head">
+          <h2 id="chart-h">Stress over time</h2>
+          <div class="toggle" role="group" aria-label="Group the graph">
+            <button type="button" id="by-checkin" aria-pressed="true">By check-in</button>
+            <button type="button" id="by-day" aria-pressed="false">By day</button>
+          </div>
         </div>
         <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
         <div id="chart"></div>
-        <p class="small muted">The same numbers are in the table below.</p>
+        <p class="small muted">The same numbers are in the list below.</p>
       </section>
 
       <section class="card" aria-labelledby="list-h">
         <h2 id="list-h">All check-ins</h2>
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">When</th><th scope="col">Games played</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <div class="table-wrap"><table class="checkins">
+          <thead><tr><th scope="col">When</th><th scope="col">Games played</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
       </section>

@@ -22,7 +22,10 @@ window.fetch = async () => new Response('{"error":"No server on GitHub Pages."}'
 </script>`;
 
 // Inline the CSS and JS so the page is one file.
-html = swap(html, '<link rel="stylesheet" href="/css/unwind.css">', `<style>\n${pub('css/unwind.css')}\n</style>`);
+// The font goes inside the page too (as base64), since there's no /fonts folder on Pages.
+const font = fs.readFileSync(path.join(__dirname, '..', 'public', 'fonts', 'inter-latin.woff2')).toString('base64');
+const css = swap(pub('css/unwind.css'), 'url("/fonts/inter-latin.woff2")', `url("data:font/woff2;base64,${font}")`);
+html = swap(html, '<link rel="stylesheet" href="/css/unwind.css">', `<style>\n${css}\n</style>`);
 const scripts = ['api.js', 'breath-phases.js', 'games.js', 'chart.js', 'unwind.js']
   .map((f) => `<script>\n${pub(`js/${f}`)}\n</script>`)
   .join('\n');
