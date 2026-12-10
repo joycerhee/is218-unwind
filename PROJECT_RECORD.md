@@ -182,7 +182,7 @@ Short version: short casual games and brief breathing exercises both have early,
 - **Reviewer:** Ashlee Borges (classmate)
 - **Task I gave:** read the 5 user stories and say what's confusing.
 - **What they said:** "Story 4 confused me. It says changing your password 'logs out my other sessions,' but in stories 2 and 3 a 'session' means one round of rate, play, rate. So does changing my password delete my game history?"
-- **Issue:** ISSUE_LINK_TODO
+- **Issue:** https://github.com/joycerhee/is218-unwind/issues/1
 - **My response:** Act. They're right: I used "session" for two different things.
 - **Change:** One round is now a **check-in**. Logging in is **signing in on a device**. Story 4 now says history stays when you change your password. I added a short "Words I use" list and a test case for it.
 - **Retry:** TODO, waiting for them to reread story 4.
@@ -190,7 +190,7 @@ Short version: short casual games and brief breathing exercises both have early,
 ### Review 1 submission lines
 
 - **Changed:** Picked Unwind, wrote 5 stories in build order, the architecture, test plan, and published the research site.
-- **Checked:** All sources exist with the dates listed (checked by web search). The plan covers every Review 1 item. Nothing in the app has been run yet, because it doesn't exist yet.
+- **Checked:** All sources exist with the dates listed (checked by web search). A classmate (Ashlee Borges) read my stories and found "session" meant two things; I fixed it (issue #1). Nothing in the app has run yet, because it doesn't exist yet.
 - **Next:** SPEC on the research site (Review 2), then the first working slice: sign-in + Memory Match + save.
 
 ---
