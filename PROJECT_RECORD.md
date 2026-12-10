@@ -305,7 +305,7 @@ All of these ran on Dec 10, 2026, as automated tests (`npm test`, `npm run test:
 
   Only #3 and #4 changed the app.
 
-**CI:** `.github/workflows/ci.yml` runs lint, `npm test`, and the browser tests on every push. *First CI run: pending until this is pushed.*
+**CI:** `.github/workflows/ci.yml` runs lint, `npm test`, and the browser tests on every push. **First CI run: passed** on Dec 10, 2026 (lint, unit/integration, and browser tests): https://github.com/joycerhee/is218-unwind/actions/runs/48543958779
 
 ### Design pattern result (Strategy vs. if/else)
 
@@ -348,7 +348,6 @@ The portfolio case study will link the code and these tests.
 - Lighthouse accessibility score (goal 90+)
 - the phone stopwatch check on Box Breathing
 - my own run-through on my laptop
-- the first CI run on GitHub
 
 ### Review 3 submission lines
 
