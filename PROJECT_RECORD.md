@@ -214,6 +214,7 @@ The SPEC is on the research site: https://joycerhee.github.io/is218-unwind/#spec
 **What I revised from Review 1:**
 - "Session" → "check-in" everywhere (Ashlee's feedback, [issue #1](https://github.com/joycerhee/is218-unwind/issues/1)).
 - Added exact error messages and the empty-state text.
+- Reworded why "share with friends" is cut, so it ties to the app's purpose (Jiyeon Choi's SPEC review, paraphrased, [issue #2](https://github.com/joycerhee/is218-unwind/issues/2)).
 - Added a worked example for the average-drop math (before 4,3,5 / after 2,3,2 → 1.67), so the unit test has a known answer before I write code.
 
 **Status:** all planned. Nothing has run yet.
