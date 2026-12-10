@@ -18,6 +18,11 @@ Each heading below matches one Canvas review. Anything not actually run is marke
 
 Can a 2-minute mini game plus a quick "how stressed are you?" check before and after help a student see what actually calms them down?
 
+### Words I use (added after classmate review)
+
+- **Check-in:** one round of rate stress → play a game → rate again. This is what gets saved in your history.
+- **Signing in / signed-in device:** being logged in on a browser. Signing out or changing your password never deletes check-ins.
+
 ### Audience
 
 College students (like me) between classes, work shifts, or studying. They have a few minutes, usually on a phone, and they want to reset, not get hooked on a game.
@@ -27,7 +32,7 @@ College students (like me) between classes, work shifts, or studying. They have 
 | | **Unwind** (chosen) | **Hangul Builder** |
 |---|---|---|
 | What it is | 3 short calming mini games. You rate stress 1–5 before and after, and the app tracks it over time. | Build Korean syllables (ㅎ+ㅏ+ㄴ = 한) from letter tiles against a timer. |
-| Useful action | One calm session: rate, play, rate, save | One quiz round |
+| Useful action | One check-in: rate, play, rate, save | One quiz round |
 | Saved result | Game, score, stress before/after, date | Score, misses |
 | Why I liked it | Has a real measure (did my stress drop?), and it's UX research on yourself | Only I could check the content |
 | Why not | 3 games is more work, so I need a cut line | A timer game is stressful, and it's mostly useful to Korean learners |
@@ -36,17 +41,17 @@ I picked **Unwind** because the before/after rating gives me something real to m
 
 ### Two presentation approaches I compared
 
-1. **Guided session (chosen):** rate stress → pick a game → play → rate again → see "you went from 4 to 2." Every session saves the same shape of data, so the graph makes sense.
+1. **Guided check-in (chosen):** rate stress → pick a game → play → rate again → see "you went from 4 to 2." Every check-in saves the same shape of data, so the graph makes sense.
 2. **Free-play arcade:** play any game anytime, with an optional mood log on the side. It's more relaxed, but most people would skip the log, so the history would be mostly empty.
 
 ### Five user stories (in build order)
 
 | # | Story | Expected result | Owner | Reviewer | Needs first |
 |---|---|---|---|---|---|
-| 1 | As a student, I can sign up, sign in, and sign out so my sessions are mine. | Clear errors for a taken username, wrong password, or short password. Signed-out users get sent to sign-in. | Joyce | Classmate (TODO: real classmate review) | Database, login library |
-| 2 | As a student, I can rate my stress, play Memory Match, rate again, and save the session. | Session saved once, with game, moves, and before/after (1–5 only). | Joyce | Classmate | Story 1 |
-| 3 | As a student, I can see my private history and a graph of stress before/after over time. | Only my sessions, newest first, plus average drop and an empty state if there are none yet. | Joyce | Classmate | Story 2 |
-| 4 | As a student, I can change my display name and my password (after typing the current one). | Name updates everywhere. Password change logs out my other sessions. | Joyce | Classmate | Story 1 |
+| 1 | As a student, I can sign up, sign in, and sign out so my check-ins are mine. | Clear errors for a taken username, wrong password, or short password. Signed-out users get sent to sign-in. | Joyce | Classmate (TODO: real classmate review) | Database, login library |
+| 2 | As a student, I can rate my stress, play Memory Match, rate again, and save it as a check-in. | Check-in saved once, with game, moves, and before/after (1–5 only). | Joyce | Classmate | Story 1 |
+| 3 | As a student, I can see my private history and a graph of stress before/after over time. | Only my check-ins, newest first, plus average drop and an empty state if there are none yet. | Joyce | Classmate | Story 2 |
+| 4 | As a student, I can change my display name and my password (after typing the current one). | Name updates everywhere. Password change signs me out on my other devices. My check-in history stays. | Joyce | Classmate | Story 1 |
 | 5 | As a student, I can pick Bubble Pop or Box Breathing instead of Memory Match. | Same save/history flow works for all 3 games. | Joyce | Classmate | Stories 2–3 |
 
 **Cut line:** if time runs short, story 5 becomes **planned** and the app ships with Memory Match only.
@@ -76,24 +81,24 @@ Browser (HTML/CSS/JS pages)
 Express server
    ├─ auth        → Passport checks username + bcrypt hash, starts a session
    ├─ requireLogin → blocks any /api route if you're not signed in
-   ├─ sessions API → validate → score with the right game scorer → save
+   ├─ check-ins API → validate → score with the right game scorer → save
    ├─ history API  → only rows WHERE user_id = the signed-in user
    └─ account API  → change display name / password
    |
    v
 SQLite file (data/unwind.db)
    users:         id, username, display_name, password_hash, session_version, created_at
-   calm_sessions: id, user_id, client_run_id, game, score, stress_before, stress_after, created_at
+   check_ins:     id, user_id, client_run_id, game, score, stress_before, stress_after, created_at
                   UNIQUE(user_id, client_run_id)
 ```
 
-**Data the parts share:** the signed-in user's `id` (from the session, never from the form) and one `calm_session` row per finished game.
+**Data the parts share:** the signed-in user's `id` (from the session, never from the form) and one `check_ins` row per finished game.
 
 ### Code modules (planned) and their one job each
 
 - `src/app.js`: wires routes and middleware together (and doesn't do the work itself)
 - `src/db.js`: opens SQLite and creates tables
-- `src/repos/users.js` and `src/repos/sessions.js`: the only files that write SQL
+- `src/repos/users.js` and `src/repos/checkins.js`: the only files that write SQL
 - `src/auth.js`: Passport setup, sign-up and sign-in rules
 - `src/games/scorers.js`: one scorer per mini game (the pattern below)
 - `src/stats.js`: averages, "by day" grouping for the graph
@@ -112,7 +117,7 @@ SQLite file (data/unwind.db)
 
 ### Creative idea I'm unsure about + AI experiment
 
-- **Unsure idea:** the before/after stress rating. Will people find it useful, or annoying and skip it? I'll check by watching my classmate's first session and asking one question after.
+- **Unsure idea:** the before/after stress rating. Will people find it useful, or annoying and skip it? I'll check by watching my classmate's first check-in and asking one question after.
 - **AI experiment (planned):** have AI write the Box Breathing animation (a dot moving around a square, 4 seconds per side).
   - *Expectation:* it keeps accurate time on a phone.
   - *Stopping point:* 30 minutes.
@@ -123,10 +128,10 @@ SQLite file (data/unwind.db)
 ### How the server will protect each user's records (planned)
 
 - Passwords are stored only as bcrypt hashes.
-- Every history/save query uses the user id from the **server session**, never from the request. If you ask for someone else's session id, you get a 404.
-- Session cookie is `httpOnly` and `sameSite=lax`, with a time limit, so it expires.
-- Changing the password needs the current password. It bumps `session_version`, so other signed-in browsers get logged out.
-- Saving the same session twice (double-click or retry) doesn't duplicate it: the browser sends a `client_run_id`, and the database has a unique rule on it.
+- Every history/save query uses the user id from the **server session**, never from the request. If you ask for someone else's check-in id, you get a 404.
+- Login cookie is `httpOnly` and `sameSite=lax`, with a time limit, so it expires.
+- Changing the password needs the current password. It bumps `session_version`, so other signed-in devices get signed out. It never deletes check-ins.
+- Saving the same check-in twice (double-click or retry) doesn't duplicate it: the browser sends a `client_run_id`, and the database has a unique rule on it.
 - Data stays in the SQLite file, so it survives a server restart.
 - Test accounts are fake (`demo1`, `demo2`). I'm not collecting real names or health info, and the app says it's not medical advice.
 
@@ -134,8 +139,8 @@ SQLite file (data/unwind.db)
 
 | Level | What | Typical | Invalid | Boundary |
 |---|---|---|---|---|
-| Unit (`stats.js`, `scorers.js`) | Average drop, by-day grouping, memory scoring | 3 sessions → right average | stress = 0, 6, "abc", missing game | exactly 1 and 5. No sessions → empty result. 8 moves (perfect memory game). |
-| Integration (supertest + temp DB) | Sign-up/in, save, history, account | Save → appears in history | Wrong password → 401. Signed-out → 401. | Same `client_run_id` twice → 1 row. User B asks for A's session → 404. |
+| Unit (`stats.js`, `scorers.js`) | Average drop, by-day grouping, memory scoring | 3 check-ins → right average | stress = 0, 6, "abc", missing game | exactly 1 and 5. No check-ins → empty result. 8 moves (perfect memory game). |
+| Integration (supertest + temp DB) | Sign-up/in, save, history, account | Save → appears in history | Wrong password → 401. Signed-out → 401. | Same `client_run_id` twice → 1 row. User B asks for A's check-in → 404. Password change → old device signed out, history still there. |
 | End-to-end (Playwright) | Full task in a real browser | Sign in → play → save → sign out → sign in → see it | Bad password message shows | Phone size (iPhone 13 viewport), keyboard only |
 
 - **Test data:** made-up accounts `demo1` / `demo2`, created fresh for each test run.
@@ -169,12 +174,17 @@ Short version: short casual games and brief breathing exercises both have early,
 
 - I used Claude (Claude Code) to brainstorm ideas. I turned down about a dozen before picking this one myself.
 - Claude found and checked the research sources and drafted this plan from my choices.
-- I decided the idea, the guided-session flow, the graph, the cut line, and running it locally.
+- I decided the idea, the guided check-in flow, the graph, the cut line, and running it locally.
 - **To verify (me):** open each source link on the research site and confirm the title and date match.
 
 ### Classmate review (Review 1)
 
-TODO: real classmate review. I'll ask a classmate to open one source or read story 2 and tell me what's confusing, then answer in a GitHub issue (act / investigate / defer / decline) and ask them to retry.
+- **Task I gave:** read the 5 user stories and say what's confusing.
+- **What they said:** "Story 4 confused me. It says changing your password 'logs out my other sessions,' but in stories 2 and 3 a 'session' means one round of rate, play, rate. So does changing my password delete my game history?"
+- **Issue:** ISSUE_LINK_TODO
+- **My response:** Act. They're right: I used "session" for two different things.
+- **Change:** One round is now a **check-in**. Logging in is **signing in on a device**. Story 4 now says history stays when you change your password. I added a short "Words I use" list and a test case for it.
+- **Retry:** TODO, waiting for them to reread story 4.
 
 ### Review 1 submission lines
 
