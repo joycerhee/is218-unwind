@@ -387,7 +387,7 @@ The task, with no coaching:
      - on phones, the numbers go 2 by 2 and each check-in stacks, so nothing gets cut off
   2. **Font:** the CSS asked for Inter, but most Macs don't have it installed, so the browser fell back to a default font. Inter is now bundled with the app (`public/fonts/`, SIL Open Font License), so it looks the same on every computer and works offline. The play-only page embeds it too.
 - **Checked after the fix:** lint clean, `npm test` 51 passed, `npm run test:e2e` 18 passed (2 skipped on purpose). Screenshots of the history page with 5 check-ins and with none, on desktop and phone: no sideways scrolling, and the browser reports Inter as loaded.
-- **Retry:** TODO: Jiyeon looks at the history page again and says what she thinks, in her words.
+- **Retry:** Jiyeon did the task again on the new version and said it looks better now (Dec 10, 2026; my summary of what she told me). Her result is on [issue #3](https://github.com/joycerhee/is218-unwind/issues/3), and the issue is closed.
 - **Swap:** TODO: I try Jiyeon's app without coaching and leave my notes in her repo.
 
 ### Setup someone can follow
@@ -415,8 +415,8 @@ These ran again after Jiyeon's fix (history redesign and font) and all passed.
 
 ### Checked vs. still planned
 
-- **Checked:** everything in the tests table above, CI, and Jiyeon's run-through.
-- **Still planned:** Jiyeon's retry and my test of her app (above), Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own full run-through on my Mac.
+- **Checked:** everything in the tests table above, CI, Jiyeon's run-through, and her retry.
+- **Still planned:** my test of Jiyeon's app (above), Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own full run-through on my Mac.
 
 ### Links
 
@@ -427,4 +427,4 @@ These ran again after Jiyeon's fix (history redesign and font) and all passed.
 
 - **Changed:** Redesigned the history page and bundled the Inter font after Jiyeon's review ([issue #3](https://github.com/joycerhee/is218-unwind/issues/3)).
 - **Checked:** Jiyeon did the full task uncoached and it all worked; after the fix, 51 unit/integration + 18 browser tests and CI pass.
-- **Next:** Jiyeon's retry on the new history page, then the final demo.
+- **Next:** Jiyeon retried and said it looks better; next is the final demo.
