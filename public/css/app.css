@@ -16,9 +16,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 17px/1.55 "Inter", "Helvetica Neue", "Segoe UI", system-ui, sans-serif; color: var(--ink); min-height: 100vh;
   background: radial-gradient(circle at 10% 0%, #ffd9c2, transparent 40%), radial-gradient(circle at 95% 100%, #c9c2ff, transparent 45%) fixed, var(--bg); }
-h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.05em; line-height: 1; font-weight: 800; }
+h1 { font-size: clamp(3rem, 9vw, 5.5rem); letter-spacing: -.06em; line-height: .9; font-weight: 800; }
 h2 { letter-spacing: -.02em; }
-.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; align-items: start; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem 3rem; align-items: start; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: .5rem; background: #fff; padding: .5rem; z-index: 10; }
 
@@ -30,13 +30,18 @@ nav.main a[aria-current="page"] { background: var(--accent-soft); font-weight: 6
 .who { color: var(--muted); font-size: .9rem; }
 
 main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-h1 { margin: .5rem 0 1rem; }
-.card { background: var(--card); backdrop-filter: blur(10px); border: 0; box-shadow: 0 16px 40px rgba(21, 19, 26, .07); border-radius: 22px; padding: 1.4rem; margin-bottom: 1rem; }
+h1 { margin: 2rem 0 .8rem; text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+main > p.muted { margin: 0 0 2.5rem; max-width: 34rem; }
+/* sections: no boxes, just a ruled line on top (same as the history page) */
+.card { border-top: 1.5px solid var(--ink); padding: 1rem 0 0; margin-bottom: 2.5rem; }
+.card h2 { margin: 0 0 .4rem; font-size: 1.35rem; letter-spacing: -.03em; }
 .muted { color: var(--muted); }
 .small { font-size: .9rem; }
 
-label { display: block; font-weight: 600; margin: .75rem 0 .25rem; }
-input[type="text"], input[type="password"] { width: 100%; max-width: 22rem; font: inherit; padding: .6rem .7rem; border: 1.5px solid #cfc6b8; border-radius: 12px; background: #fff; }
+label { display: block; font-weight: 600; font-size: .95rem; margin: 1rem 0 .3rem; }
+input[type="text"], input[type="password"] { width: 100%; max-width: 22rem; font: inherit; padding: .65rem .8rem; border: 1.5px solid #d6cdbf; border-radius: 10px; background: rgba(255, 255, 255, .7); transition: border-color .15s, background .15s; }
+input[type="text"]:focus, input[type="password"]:focus { border-color: var(--ink); background: #fff; }
 .hint { font-weight: 400; color: var(--muted); font-size: .85rem; }
 button, .btn { font: inherit; font-weight: 700; min-height: 44px; padding: .55rem 1.3rem; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 button.secondary, .btn.secondary { background: var(--card); color: var(--accent); }
