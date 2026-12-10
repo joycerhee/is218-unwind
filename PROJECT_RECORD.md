@@ -197,7 +197,32 @@ Short version: short casual games and brief breathing exercises both have early,
 
 ## SPEC
 
-*Review 2. Not started.*
+*Review 2.*
+
+The SPEC is on the research site: https://joycerhee.github.io/is218-unwind/#spec
+
+**What it covers:**
+- the audience
+- the full path: sign in → check-in → save → private history → account update
+- why the tools fit
+- where the data goes and how the server protects it
+- Strategy pattern vs. if/else
+- 7 planned checks with expected results
+- keyboard, phone, privacy, and one measure
+- AI-suggested stories and which ones I kept or cut
+
+**What I revised from Review 1:**
+- "Session" → "check-in" everywhere (Ashlee's feedback, [issue #1](https://github.com/joycerhee/is218-unwind/issues/1)).
+- Added exact error messages and the empty-state text.
+- Added a worked example for the average-drop math (before 4,3,5 / after 2,3,2 → 1.67), so the unit test has a known answer before I write code.
+
+**Status:** all planned. Nothing has run yet.
+
+### Review 2 submission lines
+
+- **Changed:** Wrote the SPEC on the research site, with exact errors, data flow, protections, and planned checks with expected results. Picked from AI-suggested stories (kept 1, cut 3, saved 1 for later).
+- **Checked:** The SPEC matches my Review 1 plan and Ashlee's fix. The math in the planned unit test is worked by hand. No app checks have run yet, and they're labeled planned.
+- **Next:** Build the first slice: sign-in, Memory Match, save a check-in, history.
 
 ## First Working Slice
 

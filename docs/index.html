@@ -94,7 +94,91 @@
 
     <section id="spec" aria-labelledby="spec-h">
       <h2 id="spec-h">Review 2 — SPEC</h2>
-      <p class="planned">Planned. Coming next.</p>
+      <p class="meta">Everything in this section is <b>planned</b>. The app isn't built yet, so no check here has run.</p>
+
+      <h3>Audience</h3>
+      <p>College students with a few minutes between classes or shifts, mostly on a phone, who want to reset and see what actually helps them.</p>
+
+      <h3>How a user gets through it</h3>
+      <ol>
+        <li><b>Sign up / sign in.</b> Username, display name, and password (8–72 characters). Wrong password → "Username or password is wrong." Taken username → "That username is taken."</li>
+        <li><b>Do one useful thing: a check-in.</b> Rate stress 1–5 → play Memory Match (find 8 pairs) → rate stress again.</li>
+        <li><b>Save the result.</b> The server saves the game, moves, stress before and after, and the time. Pressing Save twice still saves it once.</li>
+        <li><b>Find it in private history.</b> The dashboard shows only my check-ins, newest first, plus a before/after graph, a data table under it, and "your stress dropped 1.4 points on average." With no check-ins it says: "No check-ins yet. Play a game and your graph shows up here."</li>
+        <li><b>Update my account.</b> Change display name. Change password (type the current one first). Other signed-in devices get signed out, and my check-ins stay.</li>
+      </ol>
+      <p>Bubble Pop and Box Breathing use the same save and history steps. They're added after Memory Match works, and they're cut first if time runs out.</p>
+
+      <h3>Why these tools fit</h3>
+      <ul>
+        <li><b>Node + Express:</b> one language (JavaScript) in the browser and server, so there's less to learn and explain.</li>
+        <li><b>Passport.js + express-session:</b> a maintained sign-in library instead of my own login code.</li>
+        <li><b>bcrypt (cost 12):</b> OWASP lists it as acceptable (source 5 above).</li>
+        <li><b>SQLite:</b> one file, free, and it survives a restart. No database server to set up.</li>
+        <li><b>Plain HTML/CSS/JS + hand-drawn SVG graph:</b> nothing I can't explain.</li>
+      </ul>
+
+      <h3>Where the data goes</h3>
+      <pre>Browser form ──fetch + login cookie──▶ Express route
+   ──▶ requireLogin (no cookie? 401)
+   ──▶ validate (stress 1–5, known game, sane score)
+   ──▶ scorer for that game
+   ──▶ SQLite: check_ins row with user_id from the server session
+History page ◀── SELECT … WHERE user_id = me ◀── SQLite</pre>
+      <p>Two tables: <code>users</code> (username, display name, password hash, session version) and <code>check_ins</code> (user id, game, score, stress before/after, time, client run id).</p>
+
+      <h3>How the server protects it</h3>
+      <ul>
+        <li>The user id always comes from the server's session, never from the form. Asking for someone else's check-in returns 404.</li>
+        <li>Passwords are stored only as bcrypt hashes.</li>
+        <li>The login cookie is <code>httpOnly</code> and <code>sameSite=lax</code>, and it expires.</li>
+        <li>A password change bumps a session version, so old devices get signed out.</li>
+        <li>A unique rule on (user, client run id) stops duplicate saves.</li>
+      </ul>
+
+      <h3>Design pattern vs. simpler option</h3>
+      <p><b>Strategy:</b> one scorer per game (<code>memory</code>, <code>bubbles</code>, <code>breathing</code>). The save route just calls <code>scorers[game]</code>. <b>Simpler:</b> an <code>if / else if</code> chain in the save route. I expect the if/else to be fine for 1 game and messy at 3. I'll count what changes when I add Bubble Pop and report it in Integrated Build.</p>
+
+      <h3>Checks I plan to run, and what I expect to see</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Check</th><th scope="col">Expected</th></tr></thead>
+        <tbody>
+          <tr><td>Sign in with the wrong password</td><td>401 and "Username or password is wrong." No session made.</td></tr>
+          <tr><td>demo2 asks for demo1's check-in</td><td>404. demo1's data isn't in demo2's history.</td></tr>
+          <tr><td>Save the same check-in twice</td><td>Exactly 1 row</td></tr>
+          <tr><td>Stress = 0, 6, or "abc"</td><td>400 with a clear message, nothing saved. 1 and 5 are accepted.</td></tr>
+          <tr><td>Sign out, sign back in</td><td>The same check-in is still in history</td></tr>
+          <tr><td>Change password on device A</td><td>Device B is signed out, and history is still there</td></tr>
+          <tr><td>Average-drop math (unit)</td><td>before 4,3,5 / after 2,3,2 → average drop 1.67</td></tr>
+        </tbody>
+      </table></div>
+      <p>Commands: <code>npm test</code> (unit + integration), <code>npm run test:e2e</code> (Playwright). CI runs both on every push.</p>
+
+      <h3>Keyboard, phone, privacy, one measure</h3>
+      <ul>
+        <li><b>Keyboard:</b> play Memory Match with only Tab and Enter/Space, with a visible focus ring.</li>
+        <li><b>Phone:</b> Playwright at iPhone size, cards 44 px or bigger (WCAG 2.2 target size).</li>
+        <li><b>Privacy:</b> no email or real health data, and the app says it isn't medical advice.</li>
+        <li><b>Measure + tool:</b> average stress drop per game on the dashboard, and a Lighthouse accessibility score of 90+.</li>
+      </ul>
+
+      <h3>AI-suggested stories, and what I chose</h3>
+      <p>I asked AI (Claude) to review my research and suggest small user stories. I decided:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">AI suggestion</th><th scope="col">My call</th></tr></thead>
+        <tbody>
+          <tr><td>See which game lowers my stress the most</td><td><b>Kept</b>, as one line on the dashboard. It's the measure.</td></tr>
+          <tr><td>Daily reminder notification to check in</td><td><b>Cut.</b> Needs push or email, and it adds stress.</td></tr>
+          <tr><td>Share my streak with friends</td><td><b>Cut.</b> The data is private on purpose.</td></tr>
+          <tr><td>Delete one check-in from history</td><td><b>Later.</b> Useful, but not required.</td></tr>
+          <tr><td>Skip the "after" rating if I'm in a rush</td><td><b>Cut.</b> It would break the before/after graph.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Classmate review</h3>
+      <p>Ashlee Borges found that "session" meant two different things in my stories (<a href="https://github.com/joycerhee/is218-unwind/issues/1">issue #1</a>). I renamed a game round to a <b>check-in</b>, which this SPEC uses throughout. Retry and SPEC review: <span class="planned">TODO: real classmate review of this SPEC.</span></p>
+
+      <p><a href="https://joycerhee.github.io/is218-career-research/">My separate career research site →</a></p>
     </section>
   </main>
 
