@@ -6,7 +6,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/unit test/integration",
+    "test": "node --test test/unit/*.test.js test/integration/*.test.js",
     "test:e2e": "playwright test",
     "lint": "eslint ."
   },
