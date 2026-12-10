@@ -378,14 +378,13 @@ The task, with no coaching:
 ### The fix and the retry
 
 - **What I changed:**
-  1. **History page redesign** (`public/history.html`, `public/js/history.js`, `public/css/app.css`):
-     - a big average-change number at the top, green when stress went down
-     - before/after tiles in the same colors as the graph
-     - a "Helps most" tile in that game's color
-     - a pill-style toggle for the graph
-     - each check-in shows its games as colored chips plus a ↓/↑ change badge
-     - a friendlier empty state
-     - on phones the list turns into stacked rows, so nothing gets cut off
+  1. **History page redesign** (`public/history.html`, `public/js/history.js`, `public/css/app.css`). My first try used boxes, pill tags, and spaced-out capital labels. When I looked at it, it felt like a generic template, so I redid it in the same style as the main page:
+     - no boxes or shadows, just big type and thin lines
+     - the summary sentence is the headline, with the change in green (down) or red (up)
+     - four numbers in a row: check-ins, average before (red), average after (green), and the game that helps most
+     - the graph and the check-in list sit under simple ruled headings
+     - before/after numbers in the list use the same red and green as the graph
+     - on phones, the numbers go 2 by 2 and each check-in stacks, so nothing gets cut off
   2. **Font:** the CSS asked for Inter, but most Macs don't have it installed, so the browser fell back to a default font. Inter is now bundled with the app (`public/fonts/`, SIL Open Font License), so it looks the same on every computer and works offline. The play-only page embeds it too.
 - **Checked after the fix:** lint clean, `npm test` 51 passed, `npm run test:e2e` 18 passed (2 skipped on purpose). Screenshots of the history page with 5 check-ins and with none, on desktop and phone: no sideways scrolling, and the browser reports Inter as loaded.
 - **Retry:** TODO: Jiyeon looks at the history page again and says what she thinks, in her words.

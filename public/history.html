@@ -20,32 +20,28 @@
   </div></header>
 
   <main id="main" class="history">
-    <p class="eyebrow">Only you can see this page</p>
     <h1>My history</h1>
+    <p class="private">Only you can see this page.</p>
     <p class="msg ok" id="notice" role="status"></p>
 
-    <section class="card empty-state" id="empty" hidden>
-      <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <section class="empty-state" id="empty" hidden>
       <h2>No check-ins yet</h2>
       <p>Play a game and your graph shows up here.</p>
       <a class="btn" href="/">Do my first check-in</a>
     </section>
 
     <div id="filled" hidden>
-      <section class="hero-stat" aria-labelledby="headline">
-        <p class="big-change" id="big-change" aria-hidden="true"></p>
-        <p class="headline" id="headline"></p>
-      </section>
+      <p class="headline" id="headline"></p>
 
-      <div class="stats">
-        <div class="stat">Check-ins<b id="s-count"></b></div>
-        <div class="stat warm">Avg. before<b id="s-before"></b></div>
-        <div class="stat calm">Avg. after<b id="s-after"></b></div>
-        <div class="stat best" id="s-best-tile">Helps most<b id="s-best"></b></div>
-      </div>
+      <dl class="numbers">
+        <div><dt>check-ins</dt><dd id="s-count"></dd></div>
+        <div><dt>average before</dt><dd id="s-before" class="before"></dd></div>
+        <div><dt>average after</dt><dd id="s-after" class="after"></dd></div>
+        <div><dt>helps most</dt><dd id="s-best" class="best"></dd></div>
+      </dl>
 
-      <section class="card chart" aria-labelledby="chart-h">
-        <div class="card-head">
+      <section class="block chart" aria-labelledby="chart-h">
+        <div class="block-head">
           <h2 id="chart-h">Stress over time</h2>
           <div class="toggle" role="group" aria-label="Group the graph">
             <button type="button" id="by-checkin" aria-pressed="true">By check-in</button>
@@ -54,15 +50,15 @@
         </div>
         <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
         <div id="chart"></div>
-        <p class="small muted">The same numbers are in the list below.</p>
       </section>
 
-      <section class="card" aria-labelledby="list-h">
+      <section class="block" aria-labelledby="list-h">
         <h2 id="list-h">All check-ins</h2>
         <div class="table-wrap"><table class="checkins">
-          <thead><tr><th scope="col">When</th><th scope="col">Games played</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+          <thead><tr><th scope="col">When</th><th scope="col">Games played</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
+        <p class="note">The same numbers as the graph.</p>
       </section>
     </div>
   </main>
