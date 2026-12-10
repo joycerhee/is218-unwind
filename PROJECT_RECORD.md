@@ -359,4 +359,57 @@ The portfolio case study will link the code and these tests.
 
 ## Improve and Hand Off
 
-*Review 4. Not started.*
+*Review 4.*
+
+### The task I gave my classmate
+
+TODO: real classmate review. Name, date, and how they ran it (their own laptop from the README, or mine).
+
+The task, word for word, with no coaching after this:
+
+> Open Unwind. Sign up with a made-up username. Rate your stress, play at least one game, and finish. Sign out. Sign back in and find what you just saved in your history. Then change your display name on the Account page.
+
+- **What they did and where they got stuck:** TODO: real classmate review
+- **Their issue:** TODO: link to the GitHub issue they open
+
+### The fix and the retry
+
+- **What I changed:** TODO, after the issue
+- **Retry:** TODO: the same classmate repeats the task. Their result, in their words.
+
+### Setup someone can follow
+
+The [README](README.md#run-it-mac-or-windows) has the steps: install Node 20+, then `npm install` and `npm start`, and open http://localhost:3000. My classmate's run is the test of whether these steps work (above).
+
+There's also a play-only copy with no install: https://joycerhee.github.io/is218-unwind/play/ (no sign-in or saved history there).
+
+### Tests I actually ran
+
+| Command | Result |
+|---|---|
+| `npm test` | 51 passed, 0 failed (Dec 10, 2026) |
+| `npm run test:e2e` | 18 passed, 2 skipped on purpose (Dec 10, 2026) |
+| `npm run lint` | Clean |
+| **CI on GitHub** | Passed on every push today. Latest run: https://github.com/joycerhee/is218-unwind/actions |
+
+These ran on the code before the classmate's fix. TODO: rerun after the fix and update this table.
+
+### Design pattern, AI, and how I checked it
+
+- **Pattern:** Strategy. Each game has its own scorer in `src/games/scorers.js`, and the save code just calls `scorers[game](result)`. Adding a game means adding one scorer, not editing the save route. Details in [Integrated Build](#design-pattern-result-strategy-vs-ifelse).
+- **What AI helped with:** Claude wrote most of the code and tests from my SPEC, and built the desk/laptop redesign from my idea and example screenshots.
+- **How I checked it:** unit tests written first and seen failing, automated tests for every Review 3 check, CI on every push, and screenshots of every screen on desktop and phone. TODO: my own run-through on my Mac.
+
+### Checked vs. still planned
+
+- **Checked:** everything in the tests table above, and CI.
+- **Still planned:** the classmate task and retry (above), Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own run-through on my Mac.
+
+### Links
+
+- Research site: https://joycerhee.github.io/is218-unwind/
+- Career research site: https://joycerhee.github.io/is218-career-research/
+
+### Review 4 submission lines
+
+TODO: fill in after the retry.
