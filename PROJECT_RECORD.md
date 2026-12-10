@@ -179,7 +179,7 @@ Short version: short casual games and brief breathing exercises both have early,
 
 ### Classmate review (Review 1)
 
-- **Reviewer:** Jiyeon Choi (classmate, also my Bench & Bolt teammate)
+- **Reviewer:** Ashlee Borges (classmate)
 - **Task I gave:** read the 5 user stories and say what's confusing.
 - **What they said:** "Story 4 confused me. It says changing your password 'logs out my other sessions,' but in stories 2 and 3 a 'session' means one round of rate, play, rate. So does changing my password delete my game history?"
 - **Issue:** ISSUE_LINK_TODO
