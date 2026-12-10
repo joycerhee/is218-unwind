@@ -279,7 +279,7 @@
     $('res-line').textContent =
       diff > 0 ? `Your stress went down ${diff} point${diff === 1 ? '' : 's'}.`
         : diff < 0 ? `Your stress went up ${-diff} point${diff === -1 ? '' : 's'}. That happens. Try a different game next time.`
-          : 'Your stress stayed the same this round.';
+          : 'Your stress stayed the same this time.';
     $('stage-results').dataset.trend = diff > 0 ? 'down' : diff < 0 ? 'up' : 'same';
     $('res-games').textContent = `You played: ${playedList()}`;
     $('save-msg').textContent = '';
@@ -296,7 +296,7 @@
       sessionStorage.setItem('unwind.pending', JSON.stringify(pending));
       $('trend-h').textContent = 'This check-in';
       drawRoundChart($('chart'), b, a);
-      $('res-note').textContent = 'Just this round. Nothing has been saved yet.';
+      $('res-note').textContent = 'Just this check-in. Nothing has been saved yet.';
       $('res-empty').hidden = false;
       return;
     }

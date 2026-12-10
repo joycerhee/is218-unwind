@@ -6,7 +6,7 @@ module.exports = [
   { ignores: ['node_modules/', 'test-results/', 'playwright-report/', 'docs/'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.js', 'test/**/*.js', '*.config.js'],
+    files: ['src/**/*.js', 'test/**/*.js', 'scripts/**/*.js', '*.config.js'],
     languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } },
     rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
   },

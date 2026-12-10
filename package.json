@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "test": "node --test test/unit/*.test.js test/integration/*.test.js",
     "test:e2e": "playwright test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "build:play": "node scripts/build-play.js"
   },
   "engines": {
     "node": ">=20"

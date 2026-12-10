@@ -263,6 +263,8 @@ After the first working version, I thought it looked too plain, so I redesigned 
 
 **How to run it:** see the [README](README.md) (`npm install`, `npm start`, open http://localhost:3000).
 
+**Try it without installing:** https://joycerhee.github.io/is218-unwind/play/ is a play-only copy on GitHub Pages (deployment isn't required, but it's an easy link to share). GitHub Pages can't run the server, so there's no sign-in or saved history there; the results screen says so and links to the setup steps. It's built from the real page files by `npm run build:play`, and a browser test plays a full check-in on it.
+
 ### The four checks Review 3 asks for: what happened
 
 All of these ran on Dec 10, 2026, as automated tests (`npm test`, `npm run test:e2e`), before and after the redesign. They all passed.
@@ -291,7 +293,7 @@ All of these ran on Dec 10, 2026, as automated tests (`npm test`, `npm run test:
 | Command | Result (Dec 10, 2026) |
 |---|---|
 | `npm test` | **51 passed**, 0 failed (31 unit + 20 integration). Before the redesign: 43 passed. |
-| `npm run test:e2e` | **16 passed**, 2 skipped on purpose (keyboard runs on desktop only, the phone-width check on phone only). Desktop Chrome + iPhone 13 size. |
+| `npm run test:e2e` | **18 passed**, 2 skipped on purpose (keyboard runs on desktop only, the phone-width check on phone only). Desktop Chrome + iPhone 13 size. |
 | `npm run lint` | Clean |
 | `npm audit --omit=dev` | 0 vulnerabilities |
 
@@ -352,7 +354,7 @@ The portfolio case study will link the code and these tests.
 ### Review 3 submission lines
 
 - **Changed:** Built Unwind: click into a laptop on a messy desk, rate your stress, play any of 3 calming games, rate again, and see a graph. Check-ins save to a private history when you're signed in.
-- **Checked:** Wrong password, a second user's access, an expired session, and a repeated save all behave correctly (51 unit/integration + 16 browser tests passed).
+- **Checked:** Wrong password, a second user's access, an expired session, and a repeated save all behave correctly (51 unit/integration + 18 browser tests passed).
 - **Next:** A classmate tries the full task uncoached (Review 4), then I fix what they hit.
 
 ## Improve and Hand Off

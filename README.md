@@ -2,6 +2,7 @@
 
 IS218-003 creative project: click into a laptop on a messy desk, rate your stress, play as many calming mini games as you want, rate it again, and see if it went up or down. Sign in to keep your check-ins and track them over time.
 
+- **Play it (no install, no account):** https://joycerhee.github.io/is218-unwind/play/. This is the play-only copy. Sign-in and saved history need the full app below.
 - Research site + SPEC: https://joycerhee.github.io/is218-unwind/
 - Project record: [PROJECT_RECORD.md](PROJECT_RECORD.md)
 - Career research: https://joycerhee.github.io/is218-career-research/
@@ -36,9 +37,11 @@ Data is saved in `data/unwind.db` (a SQLite file), so it's still there after you
 ```bash
 npm test                  # 51 unit + integration tests (node:test + supertest)
 npx playwright install chromium   # once, for browser tests
-npm run test:e2e          # 16 browser tests, desktop + iPhone size (Playwright)
+npm run test:e2e          # 18 browser tests, desktop + iPhone size (Playwright)
 npm run lint              # ESLint
 ```
+
+The play-only page (`docs/play/index.html`) is built from `public/` with `npm run build:play`. Run it after changing the main page, then commit the result.
 
 GitHub Actions runs lint, `npm test`, and the browser tests on every push (`.github/workflows/ci.yml`).
 

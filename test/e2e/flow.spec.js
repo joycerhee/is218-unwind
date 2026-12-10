@@ -185,3 +185,25 @@ test('phone width: no sideways scrolling on the main pages', async ({ page }, in
     expect(scrolls, `${url} scrolls sideways`).toBe(false);
   }
 });
+
+test('play-only page (GitHub Pages copy): full round works with no server', async ({ page }) => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'play', 'index.html'), 'utf8');
+  // Serve the built file at its real https address, without any network.
+  const url = 'https://joycerhee.github.io/is218-unwind/play/';
+  await page.route('https://joycerhee.github.io/**', (route) =>
+    route.request().url() === url ? route.fulfill({ body: html, contentType: 'text/html' }) : route.fulfill({ status: 404 }));
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  await page.goto(url);
+  await page.getByRole('button', { name: /Open the laptop/ }).click();
+  await page.locator('#before-4').click();
+  await playBubbles(page);
+  await checkOut(page, 3);
+  await expect(page.getByText('Your stress went down 1 point.')).toBeVisible();
+  await expect(page.getByText(/play-only version/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'How to run it locally' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
