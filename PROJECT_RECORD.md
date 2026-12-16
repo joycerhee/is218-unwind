@@ -48,7 +48,7 @@ I picked **Unwind** because the before/after rating gives me something real to m
 
 | # | Story | Expected result | Owner | Reviewer | Needs first |
 |---|---|---|---|---|---|
-| 1 | As a student, I can sign up, sign in, and sign out so my check-ins are mine. | Clear errors for a taken username, wrong password, or short password. Signed-out users get sent to sign-in. | Joyce | Classmate (TODO: real classmate review) | Database, login library |
+| 1 | As a student, I can sign up, sign in, and sign out so my check-ins are mine. | Clear errors for a taken username, wrong password, or short password. Signed-out users get sent to sign-in. | Joyce | Classmate (Ashlee Borges) | Database, login library |
 | 2 | As a student, I can rate my stress, play Memory Match, rate again, and save it as a check-in. | Check-in saved once, with game, moves, and before/after (1–5 only). | Joyce | Classmate | Story 1 |
 | 3 | As a student, I can see my private history and a graph of stress before/after over time. | Only my check-ins, newest first, plus average drop and an empty state if there are none yet. | Joyce | Classmate | Story 2 |
 | 4 | As a student, I can change my display name and my password (after typing the current one). | Name updates everywhere. Password change signs me out on my other devices. My check-in history stays. | Joyce | Classmate | Story 1 |
@@ -343,7 +343,7 @@ The portfolio case study will link the code and these tests.
   - every Review 3 check is an automated test that ran and passed
   - Claude looked at screenshots of every page at desktop and phone size, and fixed tiny graph labels on phones
 - **Redesign:** the desk, zoom, scrolling game pages, and results were my idea (I showed Claude example screenshots of the look I wanted). Claude built it, reran every test, and looked at screenshots of each screen. Those screenshots caught the laptop sitting too low on the desk and empty preview cards, which got fixed.
-- **Planned:** I'll click through the whole flow myself on my Mac before the demo.
+- **My own run-through:** I clicked through the whole flow myself on my Mac (`npm start`): sign up, sign in, play, save, history.
 
 ### Still planned (not checked yet)
 
@@ -363,7 +363,7 @@ The portfolio case study will link the code and these tests.
 
 ### The task I gave my classmate
 
-**Reviewer:** Jiyeon Choi, Dec 10, 2026. TODO: how she ran it (her laptop from the README, or mine).
+**Reviewer:** Jiyeon Choi, Dec 10, 2026. She ran it on her own laptop, following the README.
 
 The task, with no coaching:
 
@@ -410,12 +410,12 @@ These ran again after Jiyeon's fix (history redesign and font) and all passed.
 
 - **Pattern:** Strategy. Each game has its own scorer in `src/games/scorers.js`, and the save code just calls `scorers[game](result)`. Adding a game means adding one scorer, not editing the save route. Details in [Integrated Build](#design-pattern-result-strategy-vs-ifelse).
 - **What AI helped with:** Claude wrote most of the code and tests from my SPEC, and built the desk/laptop redesign from my idea and example screenshots.
-- **How I checked it:** unit tests written first and seen failing, automated tests for every Review 3 check, CI on every push, and screenshots of every screen on desktop and phone. TODO: my own full run-through on my Mac.
+- **How I checked it:** unit tests written first and seen failing, automated tests for every Review 3 check, CI on every push, and screenshots of every screen on desktop and phone, and my own full run-through on my Mac.
 
 ### Checked vs. still planned
 
-- **Checked:** everything in the tests table above, CI, Jiyeon's run-through, and her retry.
-- **Still planned:** Lighthouse accessibility score, timing Box Breathing with my phone stopwatch, my own full run-through on my Mac.
+- **Checked:** everything in the tests table above, CI, Jiyeon's run-through, her retry, and my own full run-through on my Mac.
+- **Still planned:** Lighthouse accessibility score, timing Box Breathing with my phone stopwatch.
 
 ### Links
 
