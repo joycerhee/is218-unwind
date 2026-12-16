@@ -13,13 +13,14 @@
     <span class="who" id="who"></span>
     <nav class="main" aria-label="Main">
       <a href="/">Play</a>
-      <a href="/history.html">History</a>
+      <a href="/history.html" aria-current="page">History</a>
       <a href="/account.html">Account</a>
       <button type="button" class="secondary" id="signout">Sign out</button>
     </nav>
   </div></header>
 
   <main id="main" class="history">
+    <p class="kicker" aria-hidden="true" data-t="The logbook · private edition"></p>
     <h1>My history</h1>
     <p class="private">Only you can see this page.</p>
     <p class="msg ok" id="notice" role="status"></p>
@@ -69,3 +70,4 @@
   <script src="/js/history.js"></script>
 </body>
 </html>
+

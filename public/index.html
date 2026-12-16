@@ -9,6 +9,16 @@
 <body class="at-desk">
   <a class="skip" href="#laptop">Skip to start</a>
 
+  <!-- shared hand-drawn doodles (decorative) -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="scribble" d="M4 14c30-9 62-11 96-6 30 4 58 3 92-4 20-4 40-5 60-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path id="squiggle" d="M3 10c10-10 20 10 30 0s20 10 30 0 20 10 30 0 20 10 30 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <path id="star" d="M25 3l5.6 14.4L46 19l-11.8 9.6L38 44 25 35.6 12 44l3.8-15.4L4 19l15.4-1.6z" fill="currentColor"/>
+      <path id="arrow" d="M5 30C25 8 55 4 80 14M70 4l11 10-14 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </defs>
+  </svg>
+
   <!-- Always on top: brand + account links -->
   <header class="corner">
     <a class="wordmark" href="/">unwind</a>
@@ -24,6 +34,16 @@
     <h1 class="sr-only" id="desk-h">Unwind. Too much on your plate? Open the laptop to start.</h1>
     <div class="desk" id="desk">
       <div class="clutter" aria-hidden="true">
+        <div class="lamp" data-depth="5"><span class="lamp-shade"></span></div>
+        <div class="plant" data-depth="7">
+          <svg viewBox="0 0 160 160"><g fill="#2f7a5e" stroke="#16152a" stroke-width="3"><path d="M80 80C60 40 30 30 14 38c10 22 34 40 66 42z"/><path d="M80 80c10-44 34-64 56-62-4 26-24 52-56 62z" fill="#3f9471"/><path d="M80 80c40-6 62 8 66 28-26 6-50-6-66-28z"/><path d="M80 80c-34 14-46 40-38 62 24-4 38-30 38-62z" fill="#3f9471"/><path d="M80 80C46 74 20 90 16 110c24 8 48-6 64-30z" fill="#267052"/></g><circle cx="80" cy="80" r="14" fill="#c8693e" stroke="#16152a" stroke-width="3"/></svg>
+        </div>
+        <div class="headphones" data-depth="12">
+          <svg viewBox="0 0 200 120"><path d="M30 92C30 40 62 14 100 14s70 26 70 78" fill="none" stroke="#16152a" stroke-width="12" stroke-linecap="round"/><path d="M30 92C30 40 62 14 100 14s70 26 70 78" fill="none" stroke="#ff8fa3" stroke-width="6" stroke-linecap="round"/><rect x="10" y="74" width="40" height="44" rx="14" fill="#ff8fa3" stroke="#16152a" stroke-width="4"/><rect x="150" y="74" width="40" height="44" rx="14" fill="#ff8fa3" stroke="#16152a" stroke-width="4"/></svg>
+        </div>
+        <div class="crumple" data-depth="19">
+          <svg viewBox="0 0 80 80"><path d="M40 4l14 9 17 2 4 17 1 14-10 12-6 15-18 3-16-6-13-11L5 43l7-15 6-16z" fill="#f4ecdc" stroke="#16152a" stroke-width="3" stroke-linejoin="round"/><path d="M22 30l14 6 6-14M36 36l-4 18 14 6M46 60l12-12-4-14 12-4" fill="none" stroke="#16152a" stroke-width="2" opacity=".45"/></svg>
+        </div>
         <div class="paper p1" data-depth="10"><b>Calc II · Problem Set 7</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="paper p2" data-depth="6"><b>Essay draft (v4??)</b><i></i><i></i><i></i><i></i><i></i></div>
         <div class="paper p3" data-depth="14"><b>Lab report</b><i></i><i></i><i></i><i></i></div>
@@ -46,11 +66,13 @@
 
       <button type="button" class="laptop" id="laptop" aria-describedby="laptop-hint">
         <span class="lid"><span class="screen" id="screen">
+          <svg class="screen-moon" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M27 4a16 16 0 1 0 9 26A14 14 0 0 1 27 4z" fill="#ffc94a"/></svg>
           <span class="screen-word">unwind</span>
           <span class="screen-sub">rate · play · breathe</span>
           <span class="screen-cta">Click to open</span>
         </span></span>
         <span class="base"></span>
+        <span class="sticker-dot" aria-hidden="true"></span>
         <span class="sr-only">Open the laptop and start</span>
       </button>
     </div>
@@ -59,9 +81,11 @@
 
   <!-- ========== 1. Rate before ========== -->
   <section class="stage rate-stage" id="stage-before" aria-labelledby="before-h" hidden>
+    <span class="folio" data-t="01" aria-hidden="true"></span>
     <div class="rate-wrap">
       <p class="eyebrow">Step 1 · check in</p>
       <h2 id="before-h" tabindex="-1">How stressed are you right now?</h2>
+      <svg class="underline" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#scribble"/></svg>
       <div class="scale" role="group" aria-label="Stress before, 1 is calm and 5 is very stressed" data-when="before"></div>
       <p class="scale-ends"><span>1 · calm</span><span>5 · very stressed</span></p>
     </div>
@@ -77,12 +101,31 @@
           <h2 id="hub-h" tabindex="-1">Three ways<br>to unwind.</h2>
           <p class="lead">Some games are here to <b>destress</b> you. Some are <b>just for fun</b>, to get your mind off things.</p>
           <p>Play as many as you want, in any order. Leave a game whenever you want. No rating until you say you're done.</p>
+          <ol class="contents" aria-hidden="true">
+            <li><span data-t="01"></span><b data-t="Box Breathing"></b><em data-t="48 sec"></em></li>
+            <li><span data-t="02"></span><b data-t="Bubble Pop"></b><em data-t="~30 sec"></em></li>
+            <li><span data-t="03"></span><b data-t="Memory Match"></b><em data-t="~2 min"></em></li>
+          </ol>
           <p class="scroll-cue" aria-hidden="true">scroll <span>↓</span></p>
         </div>
+        <svg class="intro-art" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+          <circle cx="250" cy="110" r="70" fill="#ffc94a"/><circle cx="282" cy="88" r="62" fill="#1b1a33"/>
+          <g fill="#fffaf0"><circle cx="90" cy="60" r="4"/><circle cx="360" cy="200" r="3"/><circle cx="140" cy="150" r="2.5"/><circle cx="330" cy="40" r="2.5"/></g>
+          <path d="M70 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ff9eb1"/>
+          <g stroke="#16152a" stroke-width="5" stroke-linejoin="round">
+            <path d="M120 400h170l-14-26H134z" fill="#e2552f"/>
+            <path d="M205 374L150 250l80-70" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/>
+            <path d="M190 160l90-30 30 70-110 20z" fill="#9fe0cf"/>
+          </g>
+          <path d="M210 226l-60 140h190z" fill="#ffc94a" opacity=".16"/>
+          <rect x="230" y="330" width="120" height="44" rx="6" fill="#fffaf0" stroke="#16152a" stroke-width="5" transform="rotate(-6 290 352)"/>
+          <path d="M248 346h80M248 360h56" stroke="#9fb6d9" stroke-width="4" transform="rotate(-6 290 352)"/>
+        </svg>
         <span class="ghost" aria-hidden="true">UNWIND</span>
       </article>
 
-      <article class="panel game-panel" data-game="breathing" style="--g1:#0f9b8e;--g2:#7fd8c4" aria-labelledby="t-breathing">
+      <article class="panel game-panel" data-game="breathing" style="--g1:#1f6f63;--g2:#9fe0cf" aria-labelledby="t-breathing">
+        <span class="big-num" data-t="01" aria-hidden="true"></span>
         <div class="panel-in two">
           <div class="copy">
             <p class="eyebrow">Game 01 · <span class="tag">Destress</span></p>
@@ -98,12 +141,13 @@
             <button type="button" class="try" data-play="breathing">Try it <span aria-hidden="true">→</span></button>
             <p class="played-badge" hidden>✓ played</p>
           </div>
-          <div class="preview breathe-preview" aria-hidden="true"><div class="pv-box"><i></i></div><p>breathe in</p></div>
+          <div class="preview breathe-preview" aria-hidden="true"><div class="pv-box"><i></i></div><p>breathe in</p><span class="sticker" data-t="slow down"></span></div>
         </div>
         <span class="ghost" aria-hidden="true">BREATHE</span>
       </article>
 
-      <article class="panel game-panel" data-game="bubbles" style="--g1:#ff6a2b;--g2:#ffb347" aria-labelledby="t-bubbles">
+      <article class="panel game-panel" data-game="bubbles" style="--g1:#ff9eb1;--g2:#e4572e" aria-labelledby="t-bubbles">
+        <span class="big-num" data-t="02" aria-hidden="true"></span>
         <div class="panel-in two">
           <div class="copy">
             <p class="eyebrow">Game 02 · <span class="tag">Destress</span></p>
@@ -119,12 +163,13 @@
             <button type="button" class="try" data-play="bubbles">Try it <span aria-hidden="true">→</span></button>
             <p class="played-badge" hidden>✓ played</p>
           </div>
-          <div class="preview bubble-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="preview bubble-preview" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="sticker" data-t="pop!"></span></div>
         </div>
         <span class="ghost" aria-hidden="true">POP</span>
       </article>
 
-      <article class="panel game-panel" data-game="memory" style="--g1:#6c4dff;--g2:#c29bff" aria-labelledby="t-memory">
+      <article class="panel game-panel" data-game="memory" style="--g1:#ffc94a;--g2:#ff7a3d" aria-labelledby="t-memory">
+        <span class="big-num" data-t="03" aria-hidden="true"></span>
         <div class="panel-in two">
           <div class="copy">
             <p class="eyebrow">Game 03 · <span class="tag">Just for fun</span></p>
@@ -140,7 +185,7 @@
             <button type="button" class="try" data-play="memory">Try it <span aria-hidden="true">→</span></button>
             <p class="played-badge" hidden>✓ played</p>
           </div>
-          <div class="preview memory-preview" aria-hidden="true"><i>🌙</i><i></i><i></i><i>🌿</i><i></i><i>🌙</i><i></i><i></i><i></i></div>
+          <div class="preview memory-preview" aria-hidden="true"><i><svg viewBox="0 0 40 40" focusable="false"><path d="M26 5a15 15 0 1 0 9 25A13 13 0 0 1 26 5z" fill="#ffc94a" stroke="#16152a" stroke-width="2.5"/></svg></i><i></i><i></i><i><svg viewBox="0 0 40 40" focusable="false"><path d="M8 32C8 16 18 7 34 6c0 17-9 27-26 26z" fill="#3f9471" stroke="#16152a" stroke-width="2.5"/><path d="M10 30L26 14" stroke="#16152a" stroke-width="2.5"/></svg></i><i></i><i><svg viewBox="0 0 40 40" focusable="false"><path d="M26 5a15 15 0 1 0 9 25A13 13 0 0 1 26 5z" fill="#ffc94a" stroke="#16152a" stroke-width="2.5"/></svg></i><i></i><i></i><i></i><span class="sticker" data-t="brain break"></span></div>
         </div>
         <span class="ghost" aria-hidden="true">MATCH</span>
       </article>
@@ -149,6 +194,7 @@
         <div class="panel-in">
           <p class="eyebrow">Step 3 · check out</p>
           <h3 id="done-h">Done stressing?</h3>
+          <svg class="underline" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#scribble"/></svg>
           <p class="lead" id="done-text">Play at least one game first. Then rate how you feel and see your graph.</p>
           <button type="button" class="try dark" id="done-btn">I'm done <span aria-hidden="true">→</span></button>
           <p class="msg" id="done-msg" role="alert"></p>
@@ -187,9 +233,11 @@
 
   <!-- ========== 3. Rate after ========== -->
   <section class="stage rate-stage after" id="stage-after" aria-labelledby="after-h" hidden>
+    <span class="folio" data-t="03" aria-hidden="true"></span>
     <div class="rate-wrap">
       <p class="eyebrow">Step 3 · check out</p>
       <h2 id="after-h" tabindex="-1">How stressed are you now?</h2>
+      <svg class="underline" viewBox="0 0 260 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#scribble"/></svg>
       <div class="scale" role="group" aria-label="Stress after, 1 is calm and 5 is very stressed" data-when="after"></div>
       <p class="scale-ends"><span>1 · calm</span><span>5 · very stressed</span></p>
       <button type="button" class="back-link" id="after-back">← Wait, one more game</button>
@@ -198,11 +246,16 @@
 
   <!-- ========== 4. Results ========== -->
   <section class="stage results-stage" id="stage-results" aria-labelledby="res-h" hidden>
+    <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="results">
-      <p class="eyebrow">Your check-in</p>
-      <h2 id="res-h" tabindex="-1"><span id="res-before">–</span><span class="arrow" aria-hidden="true">→</span><span id="res-after">–</span></h2>
-      <p class="res-line" id="res-line"></p>
-      <p class="res-games" id="res-games"></p>
+      <div class="ticket">
+        <p class="eyebrow">Your check-in</p>
+        <span class="stamp" aria-hidden="true"></span>
+        <h2 id="res-h" tabindex="-1"><span id="res-before">–</span><span class="arrow" aria-hidden="true">→</span><span id="res-after">–</span></h2>
+        <p class="score-labels" aria-hidden="true"><span data-t="before"></span><span data-t="after"></span></p>
+        <p class="res-line" id="res-line"></p>
+        <p class="res-games" id="res-games"></p>
+      </div>
 
       <div class="res-card">
         <h3 id="trend-h">Stress over time</h3>
